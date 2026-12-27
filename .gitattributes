@@ -1,0 +1,6 @@
+# Preserve the exact bytes of the reference data, code and LaTeX sources.
+* text=auto eol=lf
+lab/** -text
+paper/** -text
+requirements.txt -text
+*.pdf binary

@@ -1,0 +1,68 @@
+\section{When Reads Occur During the Stream}
+\label{sec:clock}
+An agent may read during the stream. A read then reveals a sign and frees the frame's slot. We compare the two endpoints of preview timing for this setting. The late controller now receives previews \emph{after all its reads}. This is a stronger restriction than locking the store before choosing terminal reads when $B<K$.
+
+Keep the same random word. Frame $i$ has a public release time and inclusive deadline. At tick $t$ remove expired frames, add arrivals, allow up to $c_t$ precise reads, then retain up to $K_t$ unread frames. All limits, including a total read cap $B$, are exogenous. Reports are immediate. Write $r(A)$ for the largest number of distinct members of $A$ readable by a feasible schedule and $R=r([N])$.
+
+\paragraph{Theorem 3 (targeting versus adaptation).}
+With previews at arrival and after the final read, respectively, optimal success equals
+\[
+ V_{\rm early}=\E q^{r(S)-m},\qquad
+ V_{\rm late}=\E q^{H-m},
+\]
+where $H$ is the number of moves in a sample of $R$ positions drawn without replacement from $N$ with $m$ moves. Equality holds exactly when one fixed feasible set of $R$ positions attains $r(S)$ hits for every size-$m$ mask $S$. For deadlines nondecreasing in arrival order, $0<m<N$ and $R>0$, the gain is strict precisely when more than $R$ frames are individually readable.
+
+\emph{Proof.} With early previews, ignore stays. At each opportunity read the earliest deadline first. On overflow also drop the earliest deadlines so that the survivors can wait longer. This adapts the deadline-order rule of \citet{Li2010DOS} to service before retention. Exchanging reads and replacing waiting frames by later-deadline substitutes attains $r(S)$ on every mask (Appendix B).
+
+Without previews, every unseen index has the same conditional probability of being a move after any history. Expired frames are still part of this unseen population. This is the permutation symmetry of nonrepeating search \citep{Igel2004}. Extend any early stop to $R$ distinct queries before revealing the mask, ignoring physical limits for the extension only. This can only increase the number of signs. The extended count has law $H$, attained by any fixed feasible size-$R$ set $J$. The conditional success calculation of Section~\ref{sec:terminal} proves the values. Since $r(S)\ge |S\cap J|$ pointwise, equality requires simultaneous optimality on all masks.
+
+For ordered deadlines, any individually readable frame belongs to some maximum set by a flow augmentation (Appendix B). Two distinct maximum sets differ in hit count on some size-$m$ mask. Include a position in the first difference and exclude one in the other, filling remaining places from the first set preferentially. With only $R$ readable frames the one maximum set suffices for every mask. \fin
+
+\subsection{Why the First Interval Can Be Free}
+The endpoint comparison leaves open how much the first delay costs. Here is a case covering both read schedules in Section~\ref{sec:game} once we impose the independent sign model.
+
+\paragraph{Proposition 1 (a single unresolved arrival).}
+Suppose frames remain valid to the end, with at most one arrival per step and no tighter total cap than the sum of the read grants. Read and retention stages may alternate in any fixed order. A preview by the next arrival, before any conflict with it, suffices to attain the immediate-preview optimum. The mask may have any distribution if, conditional on all previews and public information, the signs are independent and uniform on $q$ possibilities each.
+
+\emph{Proof.}
+Fix a mask. Let $H$ count moves read, and $D$ count those plus moves in the current unread pool. Initialize both to zero. An arrival with bit $x$ adds $x$ to $D$. The largest possible updates at service and retention are
+\[
+ \begin{array}{ll}
+ c\text{ reads:} & H\gets\min(H+c,D),\\
+ K\text{ slots:} & D\gets\min(D,H+K).
+ \end{array}
+\]
+Each leaves the other coordinate unchanged and is monotone in both inputs. Any policy is bounded by iterating these updates. With at most one unresolved frame, take known moves first, then that frame if space or service remains. Either value of its bit attains the indicated update, without knowing the counts. Reading a possible stay here cannot consume a later opportunity. Thus the policy attains the largest possible final $H$ on every mask. Apply the guessing argument in Section~\ref{sec:terminal}. \fin
+
+\subsection{How One More Interval Can Cost Almost Everything}
+\label{sec:pairs}
+Consider a schedule with an explicit reset. Partition the stream into consecutive blocks of lengths $\ell_i$. One slot holds a raw frame. Just after retention at the end of each block, read the survivor. Empty the slot for the next block. A frame stays valid throughout its block. Previews arrive $d$ arrivals after their frames, including across block boundaries. The decoder still receives all previews.
+
+\paragraph{Theorem 4 (one read per block).}
+Return to uniform masks of size $m$. Given block move counts $m_i$, optimal success is
+\begin{equation}
+ \prod_i q^{-m_i}\left[q-(q-1)
+ \frac{\binom{\ell_i-s_i}{m_i}}{\binom{\ell_i}{m_i}}\right],
+ \label{eq:block}
+\end{equation}
+where $s_i=\lceil\ell_i/d\rceil$ for $d>0$ and $s_i=\ell_i$ at zero. Average this expression over the counts for the unconditional optimum. In particular, take $L$ blocks of length two with $m\to\infty$ and $m=o(\sqrt L)$. At delay one optimal success tends to one. At delay two it tends to zero.
+
+\emph{Proof.}
+Give an oracle the block counts in advance. Conditional on them, the masks are independent uniform subsets within blocks. Earlier observations can act only as external randomness for the next block. A read of the sole survivor can always be taken, even if its preview is pending. With one slot, reading its sole survivor achieves the same hit count as waiting for all previews before reading. Theorem~1 therefore applies within each block, trivially also for $m_i=0$. Until its first move it samples positions $1,1+d,\ldots$ within the block, or every position for $d=0$. The ratio in Eq.~\eqref{eq:block} is the probability of missing every move. Conditional on which reads hit moves, each hit multiplies the final guessing probability by $q$. By backward induction the best expected multiplier from later blocks is constant given their counts. This proves the product. The attaining rule ignores the oracle's counts, so the same policy works simultaneously for all count vectors.
+
+For pairs, a union bound gives
+\[
+ \Pr(\text{any double move})\le \binom m2/(2L-1).
+\]
+Indeed, each two specified moves are partners with probability $1/(2L-1)$. Let $D$ count double moves and $\alpha=(1+1/q)/2$. A double contributes $1/q$ at either delay. A singleton contributes one at delay one and $\alpha$ at delay two. Thus $P_1=\E q^{-D}\ge\Pr(D=0)$ and $P_2=\E[q^{-D}\alpha^{m-2D}]\le\alpha^m$ since $1/q\le\alpha^2$. Both limits follow. \fin
+
+For $L=100,m=5,q=2$, Eq.~\eqref{eq:block} gives 97.50\% and 23.60\%. The separation depends on exact recovery. At delay one the expected number of unread moves is $\E D=\binom m2/(2L-1)$. At delay two it is $m/2$ for the rule that reads the first frame of every pair. Multiply by $(1-1/q)/(2L)$ to obtain the expected fraction of incorrectly decoded frames. Both fractions vanish in this limit.
+
+\paragraph{Corollary 1 (what block order cannot change).}
+Under the same model, rearranging the blocks preserves the entire optimal curve. For $m>0$ there is a strict loss from $d$ to $d+1$ exactly when some block satisfies
+\[
+ s_i(d)>s_i(d+1),\qquad N-m\ge s_i(d+1).
+\]
+Indeed, the miss ratio in Eq.~\eqref{eq:block} increases strictly when the sample shrinks and $1\le m_i\le \ell_i-s_i(d+1)$. This is possible precisely under the displayed conditions, by taking $m_i=\max(1,m-N+\ell_i)$. All other factors weakly decrease in value and are positive. Block permutations leave the weighted sum invariant. The same symmetry holds for mixtures over $m$ because the attaining policy needs no counts. With $0<m<N$ and longest block length $L\ge2$, the last strict loss occurs from $L-1$ to $L$. The largest loss need not be the last. \fin
+
+\input{game}

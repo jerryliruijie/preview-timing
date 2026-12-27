@@ -1,0 +1,605 @@
+[
+  {
+    "n": 1,
+    "start_word_pairs": 105,
+    "chronological": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "adjacent_reversed": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "best_fixed": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "best_orders_one_based": [
+      [
+        1
+      ]
+    ],
+    "best_fixed_by_start": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "adaptive": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "adaptive_minus_best_by_start": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "representatives": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 60,
+        "best_fixed_score_over_60_pow_n": 60
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "adaptive_score_over_60_pow_n": 60,
+        "best_fixed_score_over_60_pow_n": 60
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 60,
+        "best_fixed_score_over_60_pow_n": 60
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 60,
+        "best_fixed_score_over_60_pow_n": 60
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 60,
+        "best_fixed_score_over_60_pow_n": 60
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "adaptive_score_over_60_pow_n": 60,
+        "best_fixed_score_over_60_pow_n": 60
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "start_word_pairs": 453,
+    "chronological": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "adjacent_reversed": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "best_fixed": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "best_orders_one_based": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "best_fixed_by_start": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "adaptive": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "adaptive_minus_best_by_start": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "representatives": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 3600,
+        "best_fixed_score_over_60_pow_n": 3600
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "adaptive_score_over_60_pow_n": 3600,
+        "best_fixed_score_over_60_pow_n": 3600
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 3600,
+        "best_fixed_score_over_60_pow_n": 3600
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 3600,
+        "best_fixed_score_over_60_pow_n": 3600
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 3600,
+        "best_fixed_score_over_60_pow_n": 3600
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "adaptive_score_over_60_pow_n": 3600,
+        "best_fixed_score_over_60_pow_n": 3600
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "start_word_pairs": 1981,
+    "chronological": {
+      "exact": "49453/56250",
+      "decimal": 0.8791644444444444
+    },
+    "adjacent_reversed": {
+      "exact": "49453/56250",
+      "decimal": 0.8791644444444444
+    },
+    "best_fixed": {
+      "exact": "33587/37500",
+      "decimal": 0.8956533333333333
+    },
+    "best_orders_one_based": [
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        2,
+        1
+      ]
+    ],
+    "best_fixed_by_start": {
+      "exact": "33587/37500",
+      "decimal": 0.8956533333333333
+    },
+    "adaptive": {
+      "exact": "33587/37500",
+      "decimal": 0.8956533333333333
+    },
+    "adaptive_minus_best_by_start": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "representatives": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 190800,
+        "best_fixed_score_over_60_pow_n": 190800
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "adaptive_score_over_60_pow_n": 197235,
+        "best_fixed_score_over_60_pow_n": 197235
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 182790,
+        "best_fixed_score_over_60_pow_n": 182790
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 202176,
+        "best_fixed_score_over_60_pow_n": 202176
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 193536,
+        "best_fixed_score_over_60_pow_n": 193536
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "adaptive_score_over_60_pow_n": 181440,
+        "best_fixed_score_over_60_pow_n": 181440
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "start_word_pairs": 8733,
+    "chronological": {
+      "exact": "3002567/4500000",
+      "decimal": 0.6672371111111111
+    },
+    "adjacent_reversed": {
+      "exact": "9098611/13500000",
+      "decimal": 0.6739711851851852
+    },
+    "best_fixed": {
+      "exact": "811421/1125000",
+      "decimal": 0.7212631111111111
+    },
+    "best_orders_one_based": [
+      [
+        3,
+        4,
+        2,
+        1
+      ],
+      [
+        4,
+        3,
+        2,
+        1
+      ]
+    ],
+    "best_fixed_by_start": {
+      "exact": "811673/1125000",
+      "decimal": 0.7214871111111111
+    },
+    "adaptive": {
+      "exact": "3250727/4500000",
+      "decimal": 0.7223837777777777
+    },
+    "adaptive_minus_best_by_start": {
+      "exact": "269/300000",
+      "decimal": 0.0008966666666666667
+    },
+    "representatives": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 9626400,
+        "best_fixed_score_over_60_pow_n": 9626400
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "adaptive_score_over_60_pow_n": 9549090,
+        "best_fixed_score_over_60_pow_n": 9532215
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 8714250,
+        "best_fixed_score_over_60_pow_n": 8701290
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 9992808,
+        "best_fixed_score_over_60_pow_n": 9982440
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 9023400,
+        "best_fixed_score_over_60_pow_n": 9007848
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "adaptive_score_over_60_pow_n": 8232192,
+        "best_fixed_score_over_60_pow_n": 8232192
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "start_word_pairs": 38685,
+    "chronological": {
+      "exact": "22322719/50625000",
+      "decimal": 0.4409425975308642
+    },
+    "adjacent_reversed": {
+      "exact": "90264571/202500000",
+      "decimal": 0.4457509679012346
+    },
+    "best_fixed": {
+      "exact": "141813643/270000000",
+      "decimal": 0.5252357148148148
+    },
+    "best_orders_one_based": [
+      [
+        4,
+        5,
+        3,
+        2,
+        1
+      ],
+      [
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    ],
+    "best_fixed_by_start": {
+      "exact": "142005379/270000000",
+      "decimal": 0.5259458481481482
+    },
+    "adaptive": {
+      "exact": "17859703/33750000",
+      "decimal": 0.5291763851851852
+    },
+    "adaptive_minus_best_by_start": {
+      "exact": "174449/54000000",
+      "decimal": 0.003230537037037037
+    },
+    "representatives": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 449672400,
+        "best_fixed_score_over_60_pow_n": 445615200
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "adaptive_score_over_60_pow_n": 430742205,
+        "best_fixed_score_over_60_pow_n": 428499990
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 378178470,
+        "best_fixed_score_over_60_pow_n": 376028730
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 424852776,
+        "best_fixed_score_over_60_pow_n": 422297064
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 376077816,
+        "best_fixed_score_over_60_pow_n": 373686696
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "adaptive_score_over_60_pow_n": 326125440,
+        "best_fixed_score_over_60_pow_n": 325876608
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "start_word_pairs": 171877,
+    "chronological": {
+      "exact": "12554008423/48600000000",
+      "decimal": 0.2583129305144033
+    },
+    "adjacent_reversed": {
+      "exact": "12772415863/48600000000",
+      "decimal": 0.26280691076131685
+    },
+    "best_fixed": {
+      "exact": "234014987/675000000",
+      "decimal": 0.34668886962962964
+    },
+    "best_orders_one_based": [
+      [
+        5,
+        6,
+        4,
+        3,
+        2,
+        1
+      ],
+      [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    ],
+    "best_fixed_by_start": {
+      "exact": "46925939/135000000",
+      "decimal": 0.34759954814814814
+    },
+    "adaptive": {
+      "exact": "5748651811/16200000000",
+      "decimal": 0.3548550500617284
+    },
+    "adaptive_minus_best_by_start": {
+      "exact": "117539131/16200000000",
+      "decimal": 0.007255501913580247
+    },
+    "representatives": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 19470744000,
+        "best_fixed_score_over_60_pow_n": 18929781000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "adaptive_score_over_60_pow_n": 17739102195,
+        "best_fixed_score_over_60_pow_n": 17398916100
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 15253587360,
+        "best_fixed_score_over_60_pow_n": 15007935960
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 16401587616,
+        "best_fixed_score_over_60_pow_n": 16008081408
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "adaptive_score_over_60_pow_n": 13877374896,
+        "best_fixed_score_over_60_pow_n": 13649830344
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "adaptive_score_over_60_pow_n": 11976937344,
+        "best_fixed_score_over_60_pow_n": 11866269312
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "start_word_pairs": 765045,
+    "chronological": {
+      "exact": "1663751927/12000000000",
+      "decimal": 0.13864599391666665
+    },
+    "adjacent_reversed": {
+      "exact": "137074008769/972000000000",
+      "decimal": 0.1410226427664609
+    }
+  },
+  {
+    "n": 8,
+    "start_word_pairs": 3409149,
+    "chronological": {
+      "exact": "2437160335897/34992000000000",
+      "decimal": 0.06964907224214106
+    },
+    "adjacent_reversed": {
+      "exact": "12462854744897/174960000000000",
+      "decimal": 0.07123259456388317
+    }
+  }
+]

@@ -1,0 +1,32 @@
+\newpage
+\head{C.5}{Changing only the decoder or only the policy}
+\block{Two effects of future evidence}
+A change in the largest loss could occur even if the agent never changes the frame it saves. To test this, fix the uniform known start law from Appendix C.3. For each delay optimize retention for a decoder with or without a suffix. Then hold the resulting policy fixed and switch which evidence the decoder sees. The decoder makes the best guess for the evidence actually supplied. This intervention preserves the distribution of paths and what the agent sees during retention.
+
+Let $a$ denote the design condition and $b$ the evaluation condition. For policies $\pi$ in the finite set $\Pi$ of deterministic retention plans, form
+\[
+  \Pi^a_d=\arg\max_{\pi\in\Pi}V^a_d(\pi),\qquad
+  [l_d,h_d]=
+  \left[\min_{\pi\in\Pi^a_d}V^b_d(\pi),\ \max_{\pi\in\Pi^a_d}V^b_d(\pi)\right].
+\]
+Here $V^a_d$ includes optimal decoding under condition $a$. Randomization cannot improve either extreme. The bounds on the loss over increment $d$ are $[l_{d-1}-h_d,h_{d-1}-l_d]$. They allow independent tie choices at each delay.
+
+\block{Solving both objectives together}
+Use the terminal masses in C.3 for both evidence conditions. At each decision keep the best primary mass, accompanied by the smallest and largest secondary masses attainable by primary maximizers. Add all three coordinates over observed branches. At a strict primary preference take its entire triple. In a tie take the smaller lower bound and the larger upper bound. This recursion is exact by induction because future plans may be chosen independently at different observed histories. The decision tree and observations up to decoding are the same under both conditions. See \code{phase22/policy_audit.py}.
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Policy design & Decoder & $1\to2$ & $4\to5$ & Peak\\
+\midrule
+Hidden & Hidden & 2.162 & 1.636 & 2\\
+Hidden & Shown & $[1.1507,1.1514]$ & $[2.9516,2.9632]$ & 5\\
+Shown & Hidden & 1.433 & 1.823 & 5\\
+Shown & Shown & 1.941 & 2.926 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are percentage points. All unlisted increments in either crossed row cost at most 1.165 points. A policy optimized for different evidence need not produce monotone values. At $d=0$ subtract the second row's extreme success levels from the last row's fully optimized success. This gives a gain from adapting retention of 1.863 to 3.295 points across ties.
+
+\block{Interpretation}
+Starting in the first row, changing only the decoder or changing only the policy is sufficient to move the peak to five. Starting in the last row, undoing either change alone leaves the peak at five. This conclusion holds for every choice among tied optimal policies in this experiment. Thus the local reversal in C.3 exhibits a genuine change in the best action. Such a reversal is unnecessary for the aggregate peak to move.

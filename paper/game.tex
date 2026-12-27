@@ -1,0 +1,162 @@
+\section{What Transfers to a Grid Game?}
+\label{sec:game}
+A horizontal move from the left edge of a grid must go right. We use this dependence to test two predictions from the simpler model. Does one interval still cost nothing? Can we locate the largest loss when signs depend on the path? All curves and block comparisons below come from the generator. Native replay covers four delays on two schedules.
+
+\subsection{Task and Observation Timing}
+We use Mortar Mayhem Grid in Memory Gym \citep{Pleines2023}, environment \texttt{MortarMayhem-Grid-v0}. A uniform start on a $5\times5$ grid is followed by ten commands. Each is uniform among stay and the legal cardinal moves at the current cell. For a legal word $w$ starting at $v$,
+\[
+ p_v(w)=\prod_{j=0}^9\frac{1}{\deg(v_j)},
+\]
+where $v_0=v$, $v_j$ follows the first $j$ commands and the degree includes stay. We require a commitment to the entire word before movement. All ten commands must be correct.
+
+A wrapper supplies one image at tick $4j$ for each zero-based index $j$. The visible start is read separately on a blank display at tick 3, before any choice between images. Two white-pixel tests classify an image as horizontal, vertical or stay. A precise template match gives the exact command. A preview with delay $d$ reaches the controller at tick $4(j+d)$ before that tick's decision. Precise reads report immediately. At the end of tick 39, the decoder receives all outstanding previews before committing, including those of discarded frames. One raw image may remain after each tick. All images remain valid through tick 39. Stored reports and policy tables do not count against the raw slot limit.
+
+\paragraph{Two read schedules.}
+The \emph{immediate} schedule reads at ticks $3,11,19,23,31,39$. Each read occurs after the retention decision and empties the slot. This gives blocks of lengths $(1,2,2,1,2,2)$ in Theorem~4. The \emph{deferred} schedule moves four reads one display tick later to give $4,12,19,24,32,39$. At a coincident grant the agent can read one image before eviction and keep the other. This breaks the reset assumption. At $d=10$ both schedules finish all reads before any preview is released, unlike the within-store selection in Section~\ref{sec:terminal}.
+
+\subsection{Solving Each Timing Condition}
+Let $h$ record the available labels, precise answers, chosen indices and current store. Each public start defines a decision tree. At its end let $z$ range over outstanding preview strings. The terminal successful mass is
+\[
+ U_{\rm end}(h)=\sum_z\max_{w\,\sim\,(h,z)} p_v(w)
+\]
+with zero for an empty class. Earlier, let $x$ denote the previews released before the action $a$ and $y$ its immediate report. With a single null outcome at empty stages,
+\[
+ U_t(h)=\sum_x\max_{a\in A_t(h,x)}\sum_y U_{t+1}(h,x,a,y).
+\]
+The placement of the maximum is essential. Until a preview arrives, the agent must make a common choice across its possible labels. We use joint masses throughout and average the root values over starts.
+
+Skipping a grant cannot help on these schedules. With two images a policy could instead read the one it would discard. With one it could store the full answer and simulate any later read. This uses complete reports, exogenous commands and the absence of a tighter total read budget.
+
+The generator has 67,818,453 legal start--word pairs. We enumerate paths up to square symmetries. For each possible set of six read indices we store terminal maxima grouped by the six answers and four other previews. Backward induction optimizes the indices at each reachable history. A read after a preview branches over two signs for a move and one outcome for a stay. Without the preview it branches over all five commands. A preview after its own full read adds no information. Two implementations agree on both timing endpoints in all six start classes. A separate forward calculation verifies both clocks at $d=0,1,2$ (Appendix C).
+
+One dense table has $5^6 3^4$ entries, growing as $5^B3^{N-B}$ for $B$ reads. One CPU run to compute both schedules across eleven delays and six start classes took 71 seconds with an observed peak working set of 1.68 GiB. This timing covers offline optimization for these two schedules. Storing all terminal tables requires 16 or 64 such arrays respectively, before intermediate work (Appendix B.2).
+
+\begin{table}[t]
+\centering
+\caption{Whole-word success (\%). Each column reoptimizes actions at the indicated preview delay. The control preserves the grid's distribution of the number of moves. The two rows per prior differ only in read times.}
+\label{tab:matched}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Delay & 0 & 1 & 2 & 3 & 10\\
+\midrule
+\multicolumn{6}{@{}l}{Exchangeable control}\\
+Immediate &25.65&25.65&14.82&14.82&14.82\\
+Deferred &34.19&34.19&21.50&19.49&14.82\\
+\midrule
+\multicolumn{6}{@{}l}{Legal grid paths}\\
+Immediate &62.09&60.11&43.31&43.29&43.19\\
+Deferred &75.76&73.74&57.31&52.78&47.19\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{When a Single Interval Starts to Matter}
+For a matched control, draw the total move count from the game distribution without revealing it. Conditional on this count, place moves uniformly and give each an independent fair sign. The preview is the move bit. We compute the exact optimum for both schedules by branching on these bits and multiplying the terminal guessing mass by two per move read. For the immediate schedule, averaging Eq.~\eqref{eq:block} gives the same curve (Appendix C.2).
+
+Proposition 1 predicts zero loss over the first interval for both control rows of Table~\ref{tab:matched}. For the immediate schedule, all loss occurs over the second interval. With deferred reads the control loses a further 6.68 points between delays two and ten. Thus the read schedule alone can sustain later losses. Comparisons of absolute levels between priors additionally change preview content and sign dependence.
+
+Both grid curves already fall over the first interval. On the deferred schedule the first loss is 2.01 points and the second is 16.43. Even preserving the joint law of the start and all axis labels while replacing the signs by independent fair bits would give zero first loss by Proposition 1. Such words need not be legal. The first loss therefore implicates information about signs beyond the mere timing of moves.
+
+\paragraph{A two-command witness.}
+Start at $(1,1)$ in zero-based coordinates with one final read of one retained frame. For a horizontal first preview, the following are joint successful masses as percentages of all words from that start.
+\[
+\begin{array}{lrrr}
+ \text{Second preview}&\text{Stay}&\text{Horizontal}&\text{Vertical}\\
+ \text{Read first}&9&9&9\\
+ \text{Read second}&5&9&10
+\end{array}
+\]
+A left first step reaches an edge. Each legal continuation through that edge has mass $1/20$, compared with $1/25$ through the interior. On a vertical second preview, reading the second frame gains a point. On a stay it loses four. Delay one reveals only the first preview before eviction, forcing a common choice. By symmetry a vertical first move costs another point. Optimal success at delays zero, one and two is 76, 74 and 68\%.
+
+\subsection{Locating the Steepest Loss}
+\label{sec:sweep}
+We evaluated every way to place five cuts between ten frames, giving $\binom95=126$ schedules with one terminal read per block and one raw slot. This retrospective calculation includes the immediate schedule. The deferred schedule allows carryover and is outside this family. We compare the largest adjacent loss $P_{d-1}-P_d$ over $d=1,\ldots,10$ under the two priors, optimizing anew at each delay.
+
+\begin{table}[t]
+\centering
+\caption{Where does the largest loss end? A peak at 2 means the change from delay 1 to delay 2. The control gives a single answer per multiset. Grid columns count orderings. Each maximum is unique.}
+\label{tab:peaks}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & Control & \multicolumn{3}{c}{Legal grid peak}\\
+Block lengths & Orders & Peak & 2 & 3 & 5\\
+\midrule
+$2,2,2,2,1,1$&15&2&15&0&0\\
+$3,2,2,1,1,1$&60&2&60&0&0\\
+$3,3,1,1,1,1$&15&3&0&15&0\\
+$4,2,1,1,1,1$&30&2&30&0&0\\
+$5,1,1,1,1,1$&6&5&1&0&5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest drops coincide on 125 schedules (Table~\ref{tab:peaks}). Always selecting the second increment agrees on 106. Selecting the longest block length agrees on 35. There are only five multisets. A post hoc rule taking the shortest block of length at least two gives exactly the same five predictions, as does fixing the move count anywhere from four to eight (Appendix C.2). No predictor that ignores order can exceed 125, since the last row splits five to one.
+
+We checked all 255 further schedules with two to five reads. The formula and the short-block rule still make identical predictions. At five reads they both trail always predicting two, with 106 matches against 121 out of 126 (Appendix C.4). For eleven commands we deliberately chose lengths $(3,3,3,2)$ where the predictions differ. All four grid peaks follow the simple rule (two) over the formula (three). Peak agreement alone gives little evidence for the specific probability model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{spacing.pdf}
+\caption{Changing the order of the same blocks can change the peak. Bold cells show the largest loss over all ten increments. The last two rows have the same prediction in the exchangeable model. Entries round to two decimals.}
+\label{fig:spacing}
+\end{figure}
+
+\paragraph{The one exception.}
+With a five-frame block first, the grid loses most from four to five. Move that block to the end and the peak shifts to one to two (Figure~\ref{fig:spacing}). Two things change. The last block starts at a cell reached after five steps. The first block can be decoded using five subsequent precise reports.
+
+To separate these effects, score the five-frame block alone, with its initial cell known. Under uniform starts, the second and fifth losses are 2.16 and 1.64 points. Giving the decoder five subsequent commands changes them to 1.94 and 2.93. The largest loss moves from the second increment to the fifth. Both start distributions give this switch after averaging success over cells. No individual cell does (Appendix C.3). Later commands can rule out an earlier direction by making the continuation illegal. In fact at $(1,1)$ with immediate previews, a horizontal then vertical pair calls for keeping the second frame without a suffix and the first with one. The conditional chances for the first versus second frame are 31.50 versus 31.67\% without the suffix and 46.46 versus 46.35\% with it. The decision precedes all suffix commands (Appendix C.3).
+
+\paragraph{Does the reversal explain the peak?}
+At each delay, fix its own optimal no-suffix policy. Give the suffix only to the decoder. Under uniform starts the second increment now costs about 1.15 points and the fifth at least 2.95. The peak moves to five for every way of resolving policy ties. Switching only the policy also moves the peak to five (Appendix C.5). The local reversal and the aggregate shift are distinct effects. At zero delay, optimizing retention for the extra evidence adds 1.86 to 3.30 points over giving that evidence to the decoder alone, depending on ties.
+
+\paragraph{Location versus level.}
+Even on schedules with matching peaks, the two models disagree on other increments. Every grid schedule loses something over the first interval. All 120 schedules with longest length at most four also lose some success beyond that length, where Corollary 1 predicts a plateau. Those residual losses are small, from 0.004 to 0.167 points in total per schedule.
+
+In the exchangeable control, reversing two adjacent blocks changes no value. For the grid, moving a longer block just ahead of a shorter neighbor increases average success in all 200 such comparisons at each of the eleven delays. The improvements range from 0.32 to 4.44 points. This ordering is specific to the start-averaged grid calculation. It can reverse at a fixed start (Appendix C.2). Even the best division depends on delay. Among these 126 schedules the optimum moves from $(2,2,2,2,1,1)$ at delays zero and one to $(3,3,1,1,1,1)$ at two and $(5,1,1,1,1,1)$ thereafter.
+
+\subsection{Can Flexible Reads Recover the Loss?}
+A late controller with unrestricted storage and arbitrary adaptive access to six distinct indices can use every earlier precise report. It reaches 52.60\%, compared with 51.67\% for the best fixed set per start (Appendix E). This relaxation gains 5.41 points over the deferred late optimum, leaving 23.16 points to the early optimum.
+
+To isolate eviction, keep the deferred read times and start with FIFO, reading and dropping the oldest image. Enable move priority separately at each choice. Read a move first, or drop a stay first, breaking ties by oldest arrival. With six grants and no tighter cap an otherwise unused grant can read a stay. All policies have the same previews for final decoding. The exact percentages are
+\[
+\begin{array}{lrr}
+ &\text{Evict oldest}&\text{Evict stays first}\\
+ \text{Read oldest}&43.17&55.40\\
+ \text{Read moves first}&53.94&61.31 .
+\end{array}
+\]
+Changing only eviction beats the relaxed late optimum by 2.80 points. The full priority rule still leaves 14.45 points to optimal control. On the immediate schedule only one candidate remains at each read. Its entire 18.90-point timing gain comes from retention. Restoring individual previews from delay two to one changes the value at precisely the four starting indices of its two-frame blocks in both tested orders (Appendix C.1).
+
+\subsection{Executing the Optimized Policies}
+We compiled actions into tables keyed by available reports and physical history. In a new panel of 512 paired seeds, the wrapper released observations in order, the controller committed to the most probable compatible word, and we executed that word in the native simulator. Success required ten positive command rewards. A final flag alone can miss a last-command error. We selected the delays after computing the exact values and before examining outcomes in this panel. Identical commitments on one seed shared an execution, for 1,401 distinct runs (Appendix D).
+
+\begin{table}[t]
+\centering
+\caption{Native executions on the same 512 seeds. The exact columns use the game prior. Only these four delays on the two named schedules were replayed for optimized policies.}
+\label{tab:compiled}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Immediate}&\multicolumn{2}{c}{Deferred}\\
+Delay & Exact (\%) & Wins & Exact (\%) & Wins\\
+\midrule
+0&62.09&322&75.76&394\\
+1&60.11&314&73.74&383\\
+2&43.31&222&57.31&293\\
+10&43.19&227&47.19&243\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the deferred schedule, reducing delay from two to one gained 114 wins and lost 24. Moving from one to zero gained 30 and lost 19. The second interval cost 15.43 points more than the first in this panel, with an approximate 97.5\% paired interval $[8.89,21.97]$. The corresponding difference on the immediate schedule was 16.41 points $[8.56,24.25]$. Although the optimum is monotone since early labels can be held back, finite samples need not be. Delay ten won five more immediate episodes than delay two despite its 0.12-point lower exact value (Table~\ref{tab:compiled}).
+
+An earlier, disjoint 512-seed panel tested simpler rules. Deferred move priority beat FIFO by 313 wins to 225. With independent preview and direction substitutions at 5\% and 15\% after template matching, it won 136 to 94, with 48 gains and six losses. These perturbations test fixed policies under known error rates (Appendices F--G).
+
+\section{Related Work}
+Information timing is classical in influence diagrams \citep{Shachter1999}. \citet{Bander1999} study the marginal value of reducing delay by one in partially observed control. We characterize exactly when that marginal is positive for whole-word recovery with irreversible eviction. A graphical criterion for soluble diagrams asks whether some compatible model gives positive information value \citep{vanMerwijk2022}. Our inequalities concern a specified distribution, storage constraint and exact recovery objective. For active path estimation, \citet{Anderson2005} use a sum of squared path probabilities in their Eq.~38 and select queries greedily. We maximize posterior path mass at decoding and optimize earlier choices jointly under eviction. Conditional plans and active measurement allow actions to depend on prior observations \citep{Krause2009,Krale2024}. Sampling based on source values can improve reconstruction \citep{Boda2017}.
+
+Coarse features can guide selective computation \citep{Bolukbasi2017,Wu2019LiteEval}. Streaming question answering and video memory require eviction before a downstream query \citep{Han2019,Ko2026}. We hold all final previews fixed to isolate the earlier choice. Limited-knowledge queues may require processing to disclose a packet's value \citep{Cohen2018}. Our previews arrive even for discarded frames. Our deadline rule and late sampling argument build on scheduling and permutation symmetry \citep{Li2010DOS,Igel2004}. The admission-rank coupling adapts the idea of assigning service durations in order of service initiation \citep{Wolff1987,Connor2015}. Here rejected frames still disclose their labels. The greedy continuation justifies ignoring them during the coupling.
+
+\section{Scope and Conclusion}
+Dependence also matters in the terminal setting. With six slots, six final reads and all previews withheld until lock, keeping the oldest six images wins 30.53\% on the grid. Keeping the newest six wins 51.35\% (Appendix C). Theorem 1 relies on exchangeability. Suppressing repeated precise reports also changes the model (Appendices H--J).
+
+The most damaging delay is tied to the choices it removes. In the grid, using previews only to decide which frame to discard beats even adaptive late selection with unlimited storage. Even evidence revealed only at decoding can change which delay matters most. This dependence breaks the order symmetry of the block formula. These results concern exogenous inputs, free report memory and a known observation law. The native runs validate execution on one renderer. Applying the analysis to a live agent would require measuring when its actual observations arrive and which actions remain reversible then.

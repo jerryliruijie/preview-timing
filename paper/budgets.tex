@@ -1,0 +1,31 @@
+\newpage
+\head{C.4}{Does peak agreement identify the model?}
+\block{Changing the read budget}
+The six-read table suggested the shortest block of length at least two. We then evaluated smaller budgets on the same generator. With $B$ reads there are $\binom9{B-1}$ schedules. Only the formula uses the count law. We compare full sets of maximizing increments. All peaks are unique here.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Reads & Orders & Multisets & Formula & Shortest $\ge 2$ & Always 2 & Longest & Ceiling\\
+\midrule
+2 & 9 & 5 & 5 & 5 & 5 & 2 & 7\\
+3 & 36 & 8 & 27 & 27 & 27 & 2 & 34\\
+4 & 84 & 9 & 79 & 79 & 63 & 10 & 79\\
+5 & 126 & 7 & 106 & 106 & 121 & 5 & 124\\
+6 & 126 & 5 & 125 & 125 & 106 & 35 & 125\\
+\midrule
+Total & 381 & 34 & 342 & 342 & 322 & 54 & 369\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The ceiling sums the largest group of identical peaks within each multiset. It uses the grid answers after evaluation. A predictor invariant to permutation cannot do better. The formula reaches this ceiling with four and six reads. With five reads, the multiset $(4,3,1,1,1)$ accounts for 19 of its 20 errors. The formula gives three, but the grid peak is at two on 19 of 20 orderings.
+
+The formula and short-block rule agree on every prediction here. Schedules share a path law and many subproblems. These counts cannot be treated as independent trials.
+
+\block{A deliberately selected disagreement}
+We increased the word length to eleven and selected $(3,3,3,2)$ because the predictors disagree before evaluating any grid policy. The shortest eligible length is two. Recomputing the count law from the grid for eleven commands, the formula gives losses of 1.782 and 1.816 points at increments two and three and zero elsewhere. It thus predicts three. We evaluated all four orderings, retaining the same grid, uniform known start, one slot and one read per block.
+
+In order $(2,3,3,3)$, $(3,2,3,3)$, $(3,3,2,3)$ and $(3,3,3,2)$ the grid loses 6.147, 6.626, 6.791 and 6.936 points at the second increment. The third costs 5.531, 5.324, 5.359 and 5.610. Every grid peak is at two. The formula misses all four and the simple rule gets all four. This targeted counterexample to transfer gives no estimate of performance across lengths.
+
+\block{Checks}
+\code{phase22/stress/stress.py} evaluates the 255 additional ten-frame schedules. A separate enumeration checks the 319 fractions from one representative per additional multiset and delay. The programs \code{compare.py} and \code{longer.py} compute the comparisons and \code{diagnostic/eleven.py} computes the eleven-command optima. All these calculations use the generator. Native execution is limited to the two named schedules in Appendix D.

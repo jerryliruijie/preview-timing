@@ -1,0 +1,72 @@
+\newpage
+\head{C.1}{Revealing one preview earlier}
+\block{Exact values along the two schedules}
+Delay $d$ is measured in command intervals of four display ticks each. Index $i$ is the zero-based arrival number. A preview due at a read tick is available before the action. Below are exact generator values rounded to percentages.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Delay & Immediate & Deferred\\
+\midrule
+0 &62.09280&75.75752\\
+1 &60.11080&73.74286\\
+2 &43.30686&57.31109\\
+3 &43.29357&52.78438\\
+4 &43.23495&51.68958\\
+5 &43.20451&47.33660\\
+6 &43.20346&47.31420\\
+7 &43.19199&47.27092\\
+8 &43.19199&47.21617\\
+9 &43.19070&47.21035\\
+10&43.19070&47.19099\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\block{Cumulative restorations}
+Each entry is the marginal gain in percentage points when advancing the preview at index $i$ from $4(i+2)$ to $4(i+1)$ within a sequence of interventions. Begin with all delays equal to two. For the forward order, advance indices $0,\ldots,8$ in turn. For the reverse order, advance $8,\ldots,0$. Recompute both the policy and successful mass after each intervention. Index 9 is immaterial because neither release would precede a decision. At a tick with two releases, both precede the decision and both are summed out after pointwise maximization in reverse. The gains sum to the same number in either order before rounding.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Immediate}&\multicolumn{2}{c}{Deferred}\\
+Index &Forward&Reverse&Forward&Reverse\\
+\midrule
+0&0&0&2.362&3.203\\
+1&2.890&3.809&0.709&0.154\\
+2&0&0&0.455&1.538\\
+3&3.468&4.073&2.645&2.228\\
+4&0&0&0&0\\
+5&0&0&3.624&4.318\\
+6&4.497&4.473&1.157&0.177\\
+7&0&0&0.993&2.192\\
+8&5.949&4.449&4.486&2.621\\
+\bottomrule
+\end{tabular}
+\end{center}
+The marginal gains depend on intervention order. In the immediate case the singleton blocks consist of indices 0 and 5, and the four pairs begin at 1, 3, 6 and 8. After the read at tick 19 the next arrival has no competitor on either clock. See \code{phase21/restore.py}.
+\input{controls}
+\input{context}
+\input{budgets}
+\input{policies}
+\newpage
+\head{D}{Executing the policies on native episodes}
+\block{Compiled policy panel}
+Use Memory Gym 1.0.2, with a ten-command sequence. Take 512 consecutive seeds starting at 21100000. A runner captures the command frames and releases handles and template outputs according to the model. It can collect these images before processing because movement begins after the stream and no decision changes that stream. The policy never receives the seed, a future frame, or the list of true moves. Its first decision involving two images occurs after the public start has appeared. No earlier action has a choice between images.
+
+For each start and schedule, break ties between actions in favor of choosing the older frame (at a read, read it, and at retention, keep it). The decoder breaks ties by the first word in the order right, down, left, up, stay. The table key at a two-image decision contains the time, retained index, earlier read indices and their directions, and all other released preview classes in image order. Claim a win only if all ten commands earn a positive reward. For identical commitments on a seed, execute once. On replay check the visible start and image digest, and verify the reward count against the length of the correctly guessed prefix. The controller uses only emitted labels. The verification process independently decodes the images for scoring. The eight conditions on each of 512 seeds needed 1,401 unique seed--commitment executions. The offline time and memory to optimize a table are outside the in-game observation budget.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Immediate}&\multicolumn{2}{c}{Deferred}\\
+Shorter versus longer & Gain & Loss & Gain & Loss\\
+\midrule
+0 versus 1 & 39&31&30&19\\
+1 versus 2 &132&40&114&24\\
+0 versus 10 &126&31&166&15\\
+\bottomrule
+\end{tabular}
+\end{center}
+For win indicators $W_d$ form $Z=2W_1-W_0-W_2$ on each seed. The difference between the second and first losses in percentage points is $100\bar Z$. Use the sample standard deviation of these 512 paired contrasts, divided by $\sqrt{512}$ and multiplied by 2.2414 for an approximate two-sided 97.5\% interval on each of the two clocks. These are descriptive simulation intervals. Pairing preserves within-seed dependence. The solver probabilities are exact for the stipulated distribution and have no simulation intervals. See \code{phase21/native.py}, \code{native.json}, \code{phase21/follow/paired.py} and the local design record \code{native_plan.md}.
+
+\block{Computing environment}
+CPU runs used Windows 11, AMD Ryzen AI 9 HX 370, 31.1 GiB of visible RAM, Python 3.12.5, NumPy 2.5.3, Gymnasium 1.2.2 and pygame 2.6.1. The first-occurrence controls also use Node.js 24.14.0. The game was installed without its older pinned dependencies. Run the Python commands in the archive's README with assertions enabled. All computations are offline after package installation. A slot counts an observation the controller is still allowed to inspect, irrespective of the runner's storage.

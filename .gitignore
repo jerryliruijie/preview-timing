@@ -1,0 +1,41 @@
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local runs, model assets and temporary downloads
+/tmp/
+/runs/
+/weights/
+/checkpoints/
+/downloads/
+wandb/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# LaTeX scratch files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+paper/paper.pdf
+paper/supplement.pdf
+paper/checklist.pdf

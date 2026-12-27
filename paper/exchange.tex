@@ -1,0 +1,18 @@
+\newpage
+\head{B.1}{Scheduling and the role of one unresolved frame}
+\block{Deadline exchange for Theorem 3}
+For the early policy ignore stays. Read the earliest deadline first. On overflow also discard the earliest deadlines, keeping frames with more time left. This is the deadline-order principle of Li (2013) applied with service before retention. Here is an exchange argument for our timing convention. Temporarily remove the total cap. Align an offline optimum to each successive decision. If the rule reads $i$ while the optimum reads $j$, exchange their reads if $i$ was to be read later. Frame $j$ can wait in its place because its deadline is no earlier. Otherwise substitute $i$ and forget $j$. If the optimum idles, bring its later read of $i$ forward, as never reading $i$ would allow an extra read. At retention, equalize set sizes with otherwise unused frames, then pair each member of the difference discarded by the online rule with one kept only by it. The kept member has at least as late a deadline. Substitute it at the old member's future service or discard time. Each substitution occupies one slot for exactly the interval that previously accommodated the other frame. Thus the rule attains the offline hit count on every mask. Stopping after $B$ hits gives the capped optimum.
+
+\block{When the first interval costs a read}
+Proposition 1 concerns a single unrevealed frame, common validity to the end, and grants that can be spent without exhausting future opportunities. Two examples show what can fail. In each case there is one slot, the reader acts before eviction and the two listed masks have positive probability under a uniform two-move prior.
+
+With four arrivals, grants $(1,0,1,1)$ and total budget two, reading the first frame wastes a credit on mask $\{3,4\}$. Skipping it misses a move on $\{1,2\}$ because the two images compete for one slot before the next read. Immediate previews permit both moves to be read in either case.
+
+With three arrivals, grants $(0,1,1)$ and inclusive deadlines $(3,2,3)$, suppose the first frame is a move. At step two, reading the first frame loses the second move on mask $\{1,2\}$. Reading the second frame wastes a grant on mask $\{1,3\}$. Both cases permit two hits with immediate previews.
+
+The proposition uses conditional independence of signs even though the mask prior is arbitrary. For example, when two moves are known to be horizontal, learning the direction of one may already determine the other if the path is constrained. Maximizing the number of moves read alone would then give no ranking among the read choices.
+
+As a check, \code{phase22/single.py} compares the delayed rule to an offline search on 346,200 mask--schedule pairs. It covers one to four arrivals with either stage order, zero or one grant, and zero to two slots at each step.
+
+\block{Interpreting the block test}
+The product in Equation 3 weights each hit by a factor of $q$ in the final guessing probability. At delay $d>0$ a block of length $\ell$ offers at most $\lceil\ell/d\rceil$ positions to the oldest-pending rule until a move is kept. Different choices of positions are equivalent under the uniform conditional distribution of moves in that block. On a fixed individual mask, changing the delay can change the sampled positions in either direction. For instance, with one move at position four in a five-frame block, delay two samples positions one, three and five. Delay three reaches the move at four. The strict comparison in Corollary 1 averages over masks.

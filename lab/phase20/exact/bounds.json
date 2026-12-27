@@ -1,0 +1,2227 @@
+[
+  {
+    "n": 1,
+    "possible_transcripts": 5,
+    "start_word_pairs": 105,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "inventory_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 3,
+        "max_weight": 20,
+        "pooled": 60,
+        "by_inventory": 60
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 4,
+        "max_weight": 15,
+        "pooled": 60,
+        "by_inventory": 60
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 4,
+        "max_weight": 15,
+        "pooled": 60,
+        "by_inventory": 60
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 5,
+        "max_weight": 12,
+        "pooled": 60,
+        "by_inventory": 60
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 5,
+        "max_weight": 12,
+        "pooled": 60,
+        "by_inventory": 60
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 5,
+        "max_weight": 12,
+        "pooled": 60,
+        "by_inventory": 60
+      }
+    ]
+  },
+  {
+    "n": 2,
+    "possible_transcripts": 25,
+    "start_word_pairs": 453,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "inventory_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 11,
+        "max_weight": 400,
+        "pooled": 3600,
+        "by_inventory": 3600
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 16,
+        "max_weight": 300,
+        "pooled": 3600,
+        "by_inventory": 3600
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 17,
+        "max_weight": 225,
+        "pooled": 3600,
+        "by_inventory": 3600
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 23,
+        "max_weight": 180,
+        "pooled": 3600,
+        "by_inventory": 3600
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 24,
+        "max_weight": 180,
+        "pooled": 3600,
+        "by_inventory": 3600
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 25,
+        "max_weight": 144,
+        "pooled": 3600,
+        "by_inventory": 3600
+      }
+    ]
+  },
+  {
+    "n": 3,
+    "possible_transcripts": 105,
+    "start_word_pairs": 1981,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "3081/3125",
+      "decimal": 0.98592
+    },
+    "inventory_upper": {
+      "exact": "33587/37500",
+      "decimal": 0.8956533333333333
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 43,
+        "max_weight": 8000,
+        "pooled": 216000,
+        "by_inventory": 190800
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 67,
+        "max_weight": 6000,
+        "pooled": 216000,
+        "by_inventory": 197235
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 73,
+        "max_weight": 4500,
+        "pooled": 216000,
+        "by_inventory": 182790
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 103,
+        "max_weight": 3600,
+        "pooled": 216000,
+        "by_inventory": 202176
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 112,
+        "max_weight": 2700,
+        "pooled": 203904,
+        "by_inventory": 193536
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 121,
+        "max_weight": 2160,
+        "pooled": 188352,
+        "by_inventory": 181440
+      }
+    ]
+  },
+  {
+    "n": 4,
+    "possible_transcripts": 365,
+    "start_word_pairs": 8733,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "14449/15625",
+      "decimal": 0.924736
+    },
+    "inventory_upper": {
+      "exact": "3470867/4500000",
+      "decimal": 0.7713037777777778
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 177,
+        "max_weight": 160000,
+        "pooled": 12960000,
+        "by_inventory": 10625400
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 286,
+        "max_weight": 120000,
+        "pooled": 12960000,
+        "by_inventory": 10171575
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 319,
+        "max_weight": 90000,
+        "pooled": 12960000,
+        "by_inventory": 9376560
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 461,
+        "max_weight": 72000,
+        "pooled": 10969344,
+        "by_inventory": 10471680
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 512,
+        "max_weight": 54000,
+        "pooled": 9911808,
+        "by_inventory": 9497088
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 569,
+        "max_weight": 32400,
+        "pooled": 8729856,
+        "by_inventory": 8646912
+      }
+    ]
+  },
+  {
+    "n": 5,
+    "possible_transcripts": 1045,
+    "start_word_pairs": 38685,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "50513/62500",
+      "decimal": 0.808208
+    },
+    "inventory_upper": {
+      "exact": "1594271/2500000",
+      "decimal": 0.6377084
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 749,
+        "max_weight": 3200000,
+        "pooled": 777600000,
+        "by_inventory": 569430000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 1243,
+        "max_weight": 2400000,
+        "pooled": 716014080,
+        "by_inventory": 519894045
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 1403,
+        "max_weight": 1800000,
+        "pooled": 660960000,
+        "by_inventory": 480999870
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 2057,
+        "max_weight": 1440000,
+        "pooled": 511660800,
+        "by_inventory": 486870912
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 2322,
+        "max_weight": 1080000,
+        "pooled": 449141760,
+        "by_inventory": 431972352
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 2617,
+        "max_weight": 648000,
+        "pooled": 386000640,
+        "by_inventory": 360806400
+      }
+    ]
+  },
+  {
+    "n": 6,
+    "possible_transcripts": 2505,
+    "start_word_pairs": 171877,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "121977/200000",
+      "decimal": 0.609885
+    },
+    "inventory_upper": {
+      "exact": "432152329/900000000",
+      "decimal": 0.48016925444444447
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 3235,
+        "max_weight": 64000000,
+        "pooled": 41617152000,
+        "by_inventory": 26646051600
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 5452,
+        "max_weight": 48000000,
+        "pooled": 31675050000,
+        "by_inventory": 24680681370
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 6211,
+        "max_weight": 36000000,
+        "pooled": 28377054000,
+        "by_inventory": 21744612000
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 9187,
+        "max_weight": 28800000,
+        "pooled": 21882830400,
+        "by_inventory": 20823599232
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 10456,
+        "max_weight": 21600000,
+        "pooled": 18788371200,
+        "by_inventory": 17793416448
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 11905,
+        "max_weight": 12960000,
+        "pooled": 15307833600,
+        "by_inventory": 14593250304
+      }
+    ]
+  },
+  {
+    "n": 7,
+    "possible_transcripts": 5225,
+    "start_word_pairs": 765045,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "3253613/8000000",
+      "decimal": 0.406701625
+    },
+    "inventory_upper": {
+      "exact": "106348349603/324000000000",
+      "decimal": 0.3282356469228395
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 14139,
+        "max_weight": 1280000000,
+        "pooled": 1711910700000,
+        "by_inventory": 1220175360000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 24085,
+        "max_weight": 960000000,
+        "pooled": 1276205625000,
+        "by_inventory": 1012660501500
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 27571,
+        "max_weight": 720000000,
+        "pooled": 1119339405000,
+        "by_inventory": 872012324250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 41003,
+        "max_weight": 576000000,
+        "pooled": 862539678000,
+        "by_inventory": 805120412904
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 46946,
+        "max_weight": 432000000,
+        "pooled": 724404384000,
+        "by_inventory": 681372620136
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 53729,
+        "max_weight": 259200000,
+        "pooled": 580184856000,
+        "by_inventory": 555236633088
+      }
+    ]
+  },
+  {
+    "n": 8,
+    "possible_transcripts": 9805,
+    "start_word_pairs": 3409149,
+    "elementary_upper": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "pooled_upper": {
+      "exact": "1296173651/5184000000",
+      "decimal": 0.25003349749228393
+    },
+    "inventory_upper": {
+      "exact": "1999578492463/9720000000000",
+      "decimal": 0.2057179518994856
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 62309,
+        "max_weight": 25600000000,
+        "pooled": 64065289500000,
+        "by_inventory": 47436970275000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 106798,
+        "max_weight": 19200000000,
+        "pooled": 47302790062500,
+        "by_inventory": 38393699722875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 122687,
+        "max_weight": 14400000000,
+        "pooled": 40946763600000,
+        "by_inventory": 32963798859750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 183065,
+        "max_weight": 11520000000,
+        "pooled": 31525561260000,
+        "by_inventory": 29279918355768
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 210252,
+        "max_weight": 8640000000,
+        "pooled": 26174110770000,
+        "by_inventory": 24548142896712
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 241513,
+        "max_weight": 5184000000,
+        "pooled": 20631436290000,
+        "by_inventory": 19752989412096
+      }
+    ]
+  },
+  {
+    "n": 9,
+    "possible_transcripts": 16965,
+    "start_word_pairs": 15202141,
+    "elementary_upper": {
+      "exact": "1885/2187",
+      "decimal": 0.8619112940100594
+    },
+    "pooled_upper": {
+      "exact": "2225291747/15552000000",
+      "decimal": 0.14308717509002059
+    },
+    "inventory_upper": {
+      "exact": "70381082412331/583200000000000",
+      "decimal": 0.12068086833390089
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 275905,
+        "max_weight": 512000000000,
+        "pooled": 2209607100000000,
+        "by_inventory": 1705140990000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 474859,
+        "max_weight": 384000000000,
+        "pooled": 1626065178750000,
+        "by_inventory": 1362551558185125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 546535,
+        "max_weight": 288000000000,
+        "pooled": 1406986767000000,
+        "by_inventory": 1164606439538250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 817165,
+        "max_weight": 230400000000,
+        "pooled": 1080884509200000,
+        "by_inventory": 1005734637642816
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 940582,
+        "max_weight": 172800000000,
+        "pooled": 889972968600000,
+        "by_inventory": 835181550266544
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 1082521,
+        "max_weight": 103680000000,
+        "pooled": 691399492200000,
+        "by_inventory": 661560666855552
+      }
+    ]
+  },
+  {
+    "n": 10,
+    "possible_transcripts": 27545,
+    "start_word_pairs": 67818453,
+    "elementary_upper": {
+      "exact": "27545/59049",
+      "decimal": 0.46647699368321227
+    },
+    "pooled_upper": {
+      "exact": "903668867/11664000000",
+      "decimal": 0.0774750400377229
+    },
+    "inventory_upper": {
+      "exact": "2317099496683997/34992000000000000",
+      "decimal": 0.06621797830029713
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 1225623,
+        "max_weight": 10240000000000,
+        "pooled": 72073330200000000,
+        "by_inventory": 56740962037500000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 2114464,
+        "max_weight": 7680000000000,
+        "pooled": 52891349625000000,
+        "by_inventory": 45074176615186875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 2436835,
+        "max_weight": 5760000000000,
+        "pooled": 45713884140000000,
+        "by_inventory": 38564497581108750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 3648047,
+        "max_weight": 4608000000000,
+        "pooled": 35135624664000000,
+        "by_inventory": 32618560736556792
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 4203968,
+        "max_weight": 3456000000000,
+        "pooled": 28596824901000000,
+        "by_inventory": 26914471475891328
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 4844849,
+        "max_weight": 2073600000000,
+        "pooled": 21945399012000000,
+        "by_inventory": 21039602321764224
+      }
+    ]
+  },
+  {
+    "n": 11,
+    "possible_transcripts": 42505,
+    "start_word_pairs": 302624229,
+    "elementary_upper": {
+      "exact": "42505/177147",
+      "decimal": 0.23994196909910978
+    },
+    "pooled_upper": {
+      "exact": "1119900091/27993600000",
+      "decimal": 0.04000557595307499
+    },
+    "inventory_upper": {
+      "exact": "8064851096848121/233280000000000000",
+      "decimal": 0.03457154962640655
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 5454551,
+        "max_weight": 204800000000000,
+        "pooled": 2245181328000000000,
+        "by_inventory": 1800188793000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 9424969,
+        "max_weight": 153600000000000,
+        "pooled": 1644496303500000000,
+        "by_inventory": 1413459819184348125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 10869731,
+        "max_weight": 115200000000000,
+        "pooled": 1403046157500000000,
+        "by_inventory": 1218529668520676250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 16284911,
+        "max_weight": 92160000000000,
+        "pooled": 1091755882080000000,
+        "by_inventory": 1010412972083070504
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 18781746,
+        "max_weight": 69120000000000,
+        "pooled": 875747539620000000,
+        "by_inventory": 822466249733817936
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 21660721,
+        "max_weight": 41472000000000,
+        "pooled": 665868891600000000,
+        "by_inventory": 642071777720450688
+      }
+    ]
+  },
+  {
+    "n": 12,
+    "possible_transcripts": 62925,
+    "start_word_pairs": 1350606061,
+    "elementary_upper": {
+      "exact": "20975/177147",
+      "decimal": 0.11840448892727509
+    },
+    "pooled_upper": {
+      "exact": "8333668973/419904000000",
+      "decimal": 0.019846605350270538
+    },
+    "inventory_upper": {
+      "exact": "2177325498233130193/125971200000000000000",
+      "decimal": 0.01728431179692763
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 24304489,
+        "max_weight": 4096000000000000,
+        "pooled": 67149440640000000000,
+        "by_inventory": 54580593656250000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 42034162,
+        "max_weight": 3072000000000000,
+        "pooled": 49162467240000000000,
+        "by_inventory": 42665390641905046875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 48501415,
+        "max_weight": 2304000000000000,
+        "pooled": 41367564270000000000,
+        "by_inventory": 36382969282981218750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 72698341,
+        "max_weight": 1843200000000000,
+        "pooled": 32490194472000000000,
+        "by_inventory": 29897869498264041048
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 83882020,
+        "max_weight": 1382400000000000,
+        "pooled": 25814790752400000000,
+        "by_inventory": 24281711778292895232
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 96787705,
+        "max_weight": 829440000000000,
+        "pooled": 19455800443200000000,
+        "by_inventory": 18708913238319248256
+      }
+    ]
+  },
+  {
+    "n": 13,
+    "possible_transcripts": 90005,
+    "start_word_pairs": 6028315437,
+    "elementary_upper": {
+      "exact": "90005/1594323",
+      "decimal": 0.05645342882213955
+    },
+    "pooled_upper": {
+      "exact": "2399059669/251942400000",
+      "decimal": 0.009522254566916882
+    },
+    "inventory_upper": {
+      "exact": "63132656560295285441/7558272000000000000000",
+      "decimal": 0.00835278970646932
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 108372813,
+        "max_weight": 81920000000000000,
+        "pooled": 1945602374400000000000,
+        "by_inventory": 1602948140550000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 187538407,
+        "max_weight": 61440000000000000,
+        "pooled": 1422178495200000000000,
+        "by_inventory": 1242820145347566103125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 216451759,
+        "max_weight": 46080000000000000,
+        "pooled": 1180517959800000000000,
+        "by_inventory": 1046960397504411806250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 324530705,
+        "max_weight": 36864000000000000,
+        "pooled": 927973959840000000000,
+        "by_inventory": 857784148980299757576
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 374567822,
+        "max_weight": 27648000000000000,
+        "pooled": 736842692808000000000,
+        "by_inventory": 692587146757661612784
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 432315785,
+        "max_weight": 16588800000000000,
+        "pooled": 550637401248000000000,
+        "by_inventory": 529627136097541779072
+      }
+    ]
+  },
+  {
+    "n": 14,
+    "possible_transcripts": 125065,
+    "start_word_pairs": 26908480389,
+    "elementary_upper": {
+      "exact": "125065/4782969",
+      "decimal": 0.02614798465137449
+    },
+    "pooled_upper": {
+      "exact": "5597146819/1259712000000",
+      "decimal": 0.004443195602645684
+    },
+    "inventory_upper": {
+      "exact": "197646979626786271213/50388480000000000000000",
+      "decimal": 0.003922463619199989
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 483449627,
+        "max_weight": 1638400000000000000,
+        "pooled": 54714424320000000000000,
+        "by_inventory": 45587313003375000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 836893684,
+        "max_weight": 1228800000000000000,
+        "pooled": 40053238992000000000000,
+        "by_inventory": 35262239728629000796875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 966096395,
+        "max_weight": 921600000000000000,
+        "pooled": 32766039324000000000000,
+        "by_inventory": 29217891872466451968750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 1448743163,
+        "max_weight": 737280000000000000,
+        "pooled": 25776602524800000000000,
+        "by_inventory": 23875260266334529365912
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 1672396776,
+        "max_weight": 552960000000000000,
+        "pooled": 20461971958560000000000,
+        "by_inventory": 19270362454959704253408
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 1930587073,
+        "max_weight": 331776000000000000,
+        "pooled": 15166208845440000000000,
+        "by_inventory": 14550228571370273748864
+      }
+    ]
+  },
+  {
+    "n": 15,
+    "possible_transcripts": 169545,
+    "start_word_pairs": 120115269877,
+    "elementary_upper": {
+      "exact": "56515/4782969",
+      "decimal": 0.011815882561647378
+    },
+    "pooled_upper": {
+      "exact": "7620963383/3779136000000",
+      "decimal": 0.0020165888136865146
+    },
+    "inventory_upper": {
+      "exact": "48649403326101615169129/27209779200000000000000000",
+      "decimal": 0.001787938188270988
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 2157236995,
+        "max_weight": 32768000000000000000,
+        "pooled": 1481427532800000000000000,
+        "by_inventory": 1249429131270000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 3735182869,
+        "max_weight": 24576000000000000000,
+        "pooled": 1100326705920000000000000,
+        "by_inventory": 968455321689401513578125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 4312280539,
+        "max_weight": 18432000000000000000,
+        "pooled": 887979561840000000000000,
+        "by_inventory": 797651171260103906156250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 6467324083,
+        "max_weight": 14745600000000000000,
+        "pooled": 699062757696000000000000,
+        "by_inventory": 650675122991013016315944
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 7466566570,
+        "max_weight": 11059200000000000000,
+        "pooled": 554921492803200000000000,
+        "by_inventory": 521524333612260576490896
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 8620174177,
+        "max_weight": 6635520000000000000,
+        "pooled": 408065478566400000000000,
+        "by_inventory": 391780626827175648586368
+      }
+    ]
+  },
+  {
+    "n": 16,
+    "possible_transcripts": 225005,
+    "start_word_pairs": 536187868317,
+    "elementary_upper": {
+      "exact": "225005/43046721",
+      "decimal": 0.005226995106084852
+    },
+    "pooled_upper": {
+      "exact": "2527077953/2834352000000",
+      "decimal": 0.0008915893131834013
+    },
+    "inventory_upper": {
+      "exact": "48093475440915831677599/60466176000000000000000000",
+      "decimal": 0.0007953781539106398
+    },
+    "perimeter_lower": {
+      "exact": "0",
+      "decimal": 0.0
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 9627602733,
+        "max_weight": 655360000000000000000,
+        "pooled": 39282236928000000000000000,
+        "by_inventory": 33416891448412500000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 16672024486,
+        "max_weight": 491520000000000000000,
+        "pooled": 29185399526400000000000000,
+        "by_inventory": 25899055943950573750546875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 19249212847,
+        "max_weight": 368640000000000000000,
+        "pooled": 23570931960000000000000000,
+        "by_inventory": 21258601852054937764218750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 28870822961,
+        "max_weight": 294912000000000000000,
+        "pooled": 18568547723520000000000000,
+        "by_inventory": 17316239092339898993666328
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 33333669452,
+        "max_weight": 221184000000000000000,
+        "pooled": 14722238467584000000000000,
+        "by_inventory": 13870442552875696749640752
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 38486440457,
+        "max_weight": 132710400000000000000,
+        "pooled": 10758844673280000000000000,
+        "by_inventory": 10321150208505536653036416
+      }
+    ]
+  },
+  {
+    "n": 17,
+    "possible_transcripts": 293125,
+    "start_word_pairs": 2393545472445,
+    "elementary_upper": {
+      "exact": "293125/129140163",
+      "decimal": 0.002269820582462793
+    },
+    "pooled_upper": {
+      "exact": "822808171/2125764000000",
+      "decimal": 0.0003870646840383034
+    },
+    "inventory_upper": {
+      "exact": "34013540318457646796713951/97955205120000000000000000000",
+      "decimal": 0.0003472356601855855
+    },
+    "perimeter_lower": {
+      "exact": "1/12740198400",
+      "decimal": 7.849171328446503e-11
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 42971651705,
+        "max_weight": 13107200000000000000000,
+        "pooled": 1022809006080000000000000000,
+        "by_inventory": 878194743520500000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 74419663027,
+        "max_weight": 9830400000000000000000,
+        "pooled": 760132988928000000000000000,
+        "by_inventory": 678145288520884548898828125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 85926931271,
+        "max_weight": 7372800000000000000000,
+        "pooled": 614419932384000000000000000,
+        "by_inventory": 557277830473301180978906250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 128882210837,
+        "max_weight": 5898240000000000000000,
+        "pooled": 484321397990400000000000000,
+        "by_inventory": 453442413092667001089120936
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 148810968678,
+        "max_weight": 4423680000000000000000,
+        "pooled": 383336766535680000000000000,
+        "by_inventory": 361324996556801642531814024
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 171821118265,
+        "max_weight": 2654208000000000000000,
+        "pooled": 278667901117440000000000000,
+        "by_inventory": 267727174833547726590436992
+      }
+    ]
+  },
+  {
+    "n": 18,
+    "possible_transcripts": 375705,
+    "start_word_pairs": 10684889119285,
+    "elementary_upper": {
+      "exact": "13915/14348907",
+      "decimal": 0.0009697602751206067
+    },
+    "pooled_upper": {
+      "exact": "843653483/5101833600000",
+      "decimal": 0.00016536279877885473
+    },
+    "inventory_upper": {
+      "exact": "876457000540875708952364287/5877312307200000000000000000000",
+      "decimal": 0.00014912547687268078
+    },
+    "perimeter_lower": {
+      "exact": "1/7644119040",
+      "decimal": 1.3081952214077504e-10
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 191810977759,
+        "max_weight": 262144000000000000000000,
+        "pooled": 26207185305600000000000000000,
+        "by_inventory": 22666606589013750000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 332200456840,
+        "max_weight": 196608000000000000000000,
+        "pooled": 19482172047360000000000000000,
+        "by_inventory": 17491447597954908999329296875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 383577226003,
+        "max_weight": 147456000000000000000000,
+        "pooled": 15761456357760000000000000000,
+        "by_inventory": 14351047362986978793030468750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 575343474247,
+        "max_weight": 117964800000000000000000,
+        "pooled": 12431204172288000000000000000,
+        "by_inventory": 11665945158977418390441326232
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 664323439888,
+        "max_weight": 88473600000000000000000,
+        "pooled": 9823371232665600000000000000,
+        "by_inventory": 9285176880482280197716143288
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 767064992977,
+        "max_weight": 53084160000000000000000,
+        "pooled": 7105722311577600000000000000,
+        "by_inventory": 6822739484177324748035243904
+      }
+    ]
+  },
+  {
+    "n": 19,
+    "possible_transcripts": 474665,
+    "start_word_pairs": 47698045215621,
+    "elementary_upper": {
+      "exact": "474665/1162261467",
+      "decimal": 0.00040839777750284825
+    },
+    "pooled_upper": {
+      "exact": "2665006033/38263752000000",
+      "decimal": 6.964831972044979e-05
+    },
+    "inventory_upper": {
+      "exact": "22255301409535274799518605819/352638738432000000000000000000000",
+      "decimal": 6.311076743438046e-05
+    },
+    "perimeter_lower": {
+      "exact": "1/7644119040",
+      "decimal": 1.3081952214077504e-10
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 856211891439,
+        "max_weight": 5242880000000000000000000,
+        "pooled": 662005592064000000000000000000,
+        "by_inventory": 576813525113700000000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 1482932134849,
+        "max_weight": 3932160000000000000000000,
+        "pooled": 492262006579200000000000000000,
+        "by_inventory": 444081561882281182041430078125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 1712301579571,
+        "max_weight": 2949120000000000000000000,
+        "pooled": 398608139404800000000000000000,
+        "by_inventory": 364591410274421408634447656250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 2568391267703,
+        "max_weight": 2359296000000000000000000,
+        "pooled": 314553565071360000000000000000,
+        "by_inventory": 296156049005066048075399039784
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 2965652607362,
+        "max_weight": 1769472000000000000000000,
+        "pooled": 248191893614592000000000000000,
+        "by_inventory": 234869573873822529364984344456
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 3424358752529,
+        "max_weight": 1061683200000000000000000,
+        "pooled": 178687686002688000000000000000,
+        "by_inventory": 171915480792949312761272926848
+      }
+    ]
+  },
+  {
+    "n": 20,
+    "possible_transcripts": 592045,
+    "start_word_pairs": 212927867549517,
+    "elementary_upper": {
+      "exact": "592045/3486784401",
+      "decimal": 0.0001697968477288711
+    },
+    "pooled_upper": {
+      "exact": "6649681157/229582512000000",
+      "decimal": 2.8964232070951468e-05
+    },
+    "inventory_upper": {
+      "exact": "557689526810575382511563504203/21158324305920000000000000000000000",
+      "decimal": 2.6357925077012665e-05
+    },
+    "perimeter_lower": {
+      "exact": "7/68797071360",
+      "decimal": 1.017485172206028e-10
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 3822076161137,
+        "max_weight": 104857600000000000000000000,
+        "pooled": 16511317032960000000000000000000,
+        "by_inventory": 14471244380912625000000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 6619836873562,
+        "max_weight": 78643200000000000000000000,
+        "pooled": 12280877420544000000000000000000,
+        "by_inventory": 11136588187147673870718123046875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 7643818456631,
+        "max_weight": 58982400000000000000000000,
+        "pooled": 9953372130048000000000000000000,
+        "by_inventory": 9132746549378455394613386718750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 11465560752125,
+        "max_weight": 47185920000000000000000000,
+        "pooled": 7858414303027200000000000000000,
+        "by_inventory": 7413762819505549144159310352408
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 13239095474868,
+        "max_weight": 35389440000000000000000000,
+        "pooled": 6191768850186240000000000000000,
+        "by_inventory": 5872346949388546240443159008472
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 15286969181977,
+        "max_weight": 21233664000000000000000000,
+        "pooled": 4438045236142080000000000000000,
+        "by_inventory": 4268767288246471162387025122176
+      }
+    ]
+  },
+  {
+    "n": 21,
+    "possible_transcripts": 730005,
+    "start_word_pairs": 950528759643469,
+    "elementary_upper": {
+      "exact": "243335/3486784401",
+      "decimal": 6.978779643794787e-05
+    },
+    "pooled_upper": {
+      "exact": "18985819/1594323000000",
+      "decimal": 1.190838932888756e-05
+    },
+    "inventory_upper": {
+      "exact": "56847921127546759738185085277/5224277606400000000000000000000000",
+      "decimal": 1.0881489348480492e-05
+    },
+    "perimeter_lower": {
+      "exact": "7/103195607040",
+      "decimal": 6.78323448137352e-11
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 17061749908261,
+        "max_weight": 2097152000000000000000000000,
+        "pooled": 407140112793600000000000000000000,
+        "by_inventory": 359073604361655000000000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 29551292243455,
+        "max_weight": 1572864000000000000000000000,
+        "pooled": 302900366868480000000000000000000,
+        "by_inventory": 275775609173654078032215111328125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 34122587678623,
+        "max_weight": 1179648000000000000000000000,
+        "pooled": 245712200371200000000000000000000,
+        "by_inventory": 226359019699171050890644066406250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 51183425448985,
+        "max_weight": 943718400000000000000000000,
+        "pooled": 194085738123264000000000000000000,
+        "by_inventory": 183656465430171103442878877353896
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 59101004617726,
+        "max_weight": 707788800000000000000000000,
+        "pooled": 152720759041228800000000000000000,
+        "by_inventory": 145019744248125958223326223726664
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 68243351081449,
+        "max_weight": 424673280000000000000000000,
+        "pooled": 109005546590208000000000000000000,
+        "by_inventory": 105027159939623575790599951466112
+      }
+    ]
+  },
+  {
+    "n": 22,
+    "possible_transcripts": 890825,
+    "start_word_pairs": 4243249110289125,
+    "elementary_upper": {
+      "exact": "890825/31381059609",
+      "decimal": 2.838734609664085e-05
+    },
+    "pooled_upper": {
+      "exact": "10012573739/2066242608000000",
+      "decimal": 4.845788050364316e-06
+    },
+    "inventory_upper": {
+      "exact": "338446117006529737841729519214607/76169967501312000000000000000000000000",
+      "decimal": 4.443301318209177e-06
+    },
+    "perimeter_lower": {
+      "exact": "7/171992678400",
+      "decimal": 4.069940688824112e-11
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 76164334395171,
+        "max_weight": 41943040000000000000000000000,
+        "pooled": 9936431087616000000000000000000000,
+        "by_inventory": 8804162140683187500000000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 131919055279324,
+        "max_weight": 31457280000000000000000000000,
+        "pooled": 7394175457689600000000000000000000,
+        "by_inventory": 6761888159831628265249853466796875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 152326176783259,
+        "max_weight": 23592960000000000000000000000,
+        "pooled": 6003361366732800000000000000000000,
+        "by_inventory": 5543700353506365045626287792968750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 228488019171347,
+        "max_weight": 18874368000000000000000000000,
+        "pooled": 4744066941665280000000000000000000,
+        "by_inventory": 4493782259023495128225136200121752
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 263833794275768,
+        "max_weight": 14155776000000000000000000000,
+        "pooled": 3728332659326976000000000000000000,
+        "by_inventory": 3548079052987564567554573856594968
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 304647369552353,
+        "max_weight": 8493465600000000000000000000,
+        "pooled": 2650548028981248000000000000000000,
+        "by_inventory": 2554722043365371660004333167593344
+      }
+    ]
+  },
+  {
+    "n": 23,
+    "possible_transcripts": 1076905,
+    "start_word_pairs": 18942273726916629,
+    "elementary_upper": {
+      "exact": "1076905/94143178827",
+      "decimal": 1.1439012506460496e-05
+    },
+    "pooled_upper": {
+      "exact": "1661063/850305600000",
+      "decimal": 1.9534894278010165e-06
+    },
+    "inventory_upper": {
+      "exact": "2737973511788854610809894235061553/1523399350026240000000000000000000000000",
+      "decimal": 1.7972789024372986e-06
+    },
+    "perimeter_lower": {
+      "exact": "7/309586821120",
+      "decimal": 2.26107816045784e-11
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 340002444953819,
+        "max_weight": 838860800000000000000000000000,
+        "pooled": 240246539550720000000000000000000000,
+        "by_inventory": 214002614063592000000000000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 588897585629101,
+        "max_weight": 629145600000000000000000000000,
+        "pooled": 178819617226752000000000000000000000,
+        "by_inventory": 164046847586718203846446591142578125
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 679998081617675,
+        "max_weight": 471859200000000000000000000000,
+        "pooled": 145307254413312000000000000000000000,
+        "by_inventory": 134650493557155933677093106035156250
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 1019993718281531,
+        "max_weight": 377487360000000000000000000000,
+        "pooled": 114873887209881600000000000000000000,
+        "by_inventory": 109054207462061024262197704604586024
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 1177783378954074,
+        "max_weight": 283115520000000000000000000000,
+        "pooled": 90173010835537920000000000000000000,
+        "by_inventory": 85890727728704892698187620919764616
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 1359982546655425,
+        "max_weight": 169869312000000000000000000000,
+        "pooled": 63864398023557120000000000000000000,
+        "by_inventory": 61646719338554542288136473261120128
+      }
+    ]
+  },
+  {
+    "n": 24,
+    "possible_transcripts": 1290765,
+    "start_word_pairs": 84560176063449085,
+    "elementary_upper": {
+      "exact": "430255/94143178827",
+      "decimal": 4.570219588512599e-06
+    },
+    "pooled_upper": {
+      "exact": "14520353321/18596183472000000",
+      "decimal": 7.808243741444626e-07
+    },
+    "inventory_upper": {
+      "exact": "197592262074829606516930510655575283/274211883004723200000000000000000000000000",
+      "decimal": 7.205824193673844e-07
+    },
+    "perimeter_lower": {
+      "exact": "11/928760463360",
+      "decimal": 1.1843742745255354e-11
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 1517797616212021,
+        "max_weight": 16777216000000000000000000000000,
+        "pooled": 5759502896332800000000000000000000000,
+        "by_inventory": 5150864863541891250000000000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 2628891830482126,
+        "max_weight": 12582912000000000000000000000000,
+        "pooled": 4287825726013440000000000000000000000,
+        "by_inventory": 3948912934870586060273668312060546875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 3035576631829951,
+        "max_weight": 9437184000000000000000000000000,
+        "pooled": 3487104346152960000000000000000000000,
+        "by_inventory": 3238281279761913398358366035449218750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 4553355647447881,
+        "max_weight": 7549747200000000000000000000000,
+        "pooled": 2757819969994752000000000000000000000,
+        "by_inventory": 2620654850365445963546697007676907288
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 5257751443790236,
+        "max_weight": 5662310400000000000000000000000,
+        "pooled": 2162430148961894400000000000000000000,
+        "by_inventory": 2063841432537623773479534677834050392
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 6071116062471721,
+        "max_weight": 3397386240000000000000000000000,
+        "pooled": 1526055819942297600000000000000000000,
+        "by_inventory": 1473984032534203991586243222883441536
+      }
+    ]
+  },
+  {
+    "n": 32,
+    "possible_transcripts": 4343725,
+    "start_word_pairs": 13336380771521201692509,
+    "elementary_upper": {
+      "exact": "4343725/1853020188851841",
+      "decimal": 2.3441325821125764e-09
+    },
+    "pooled_upper": {
+      "exact": "16347960283/40669853253264000000",
+      "decimal": 4.019675257050006e-10
+    },
+    "inventory_upper": {
+      "exact": "5801255432846671620762951296709093484517897281/15352355536162038743040000000000000000000000000000000000",
+      "decimal": 3.778739633264732e-10
+    },
+    "perimeter_lower": {
+      "exact": "323/15233993500262400",
+      "decimal": 2.1202582237837795e-14
+    },
+    "conditional_scores_over_60_pow_n": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "multiplicity": 4,
+        "words": 239377298142679783229,
+        "max_weight": 429496729600000000000000000000000000000000,
+        "pooled": 496724150467952640000000000000000000000000000000,
+        "by_inventory": 456019665387197554125000000000000000000000000000
+      },
+      {
+        "start": [
+          0,
+          1
+        ],
+        "multiplicity": 8,
+        "words": 414613609204958179318,
+        "max_weight": 322122547200000000000000000000000000000000,
+        "pooled": 370321010253103104000000000000000000000000000000,
+        "by_inventory": 347972651514926368883568859104941356658935546875
+      },
+      {
+        "start": [
+          0,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 478754538550649619407,
+        "max_weight": 241591910400000000000000000000000000000000,
+        "pooled": 302833641735585792000000000000000000000000000000,
+        "by_inventory": 285821052188578941090765617606173027038574218750
+      },
+      {
+        "start": [
+          1,
+          1
+        ],
+        "multiplicity": 4,
+        "words": 718131778958619455585,
+        "max_weight": 193273528320000000000000000000000000000000,
+        "pooled": 240072927695024947200000000000000000000000000000,
+        "by_inventory": 230362587723446847530605659891301146585338375448
+      },
+      {
+        "start": [
+          1,
+          2
+        ],
+        "multiplicity": 4,
+        "words": 829227118410465370092,
+        "max_weight": 144955146240000000000000000000000000000000,
+        "pooled": 186945353841628938240000000000000000000000000000,
+        "by_inventory": 180098056303049980641632777489673597526835999832
+      },
+      {
+        "start": [
+          2,
+          2
+        ],
+        "multiplicity": 1,
+        "words": 957508961631879344713,
+        "max_weight": 86973087744000000000000000000000000000000,
+        "pooled": 128935908738827550720000000000000000000000000000,
+        "by_inventory": 125440382440782175888217787746863218060716125056
+      }
+    ]
+  }
+]

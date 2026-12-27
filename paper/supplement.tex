@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{helvet,courier}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
+\setlength{\textwidth}{6.45in}
+\setlength{\textheight}{8.95in}
+\setlength{\oddsidemargin}{.025in}
+\setlength{\topmargin}{-.53in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\newcommand{\head}[2]{\noindent{\sffamily\bfseries\small SUPPLEMENT \quad / \quad #1 \hfill PREVIEW TIMING}\par
+\smallskip\hrule\medskip\noindent{\LARGE\bfseries #2}\par\medskip}
+\newcommand{\block}[1]{\subsection*{#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\fin}{\hfill$\square$}
+\begin{document}
+\input{additional}
+\input{detail}
+\newpage
+\head{D.1}{Fixed-rule panel and short controls}
+\block{Mortar Mayhem Grid}
+Use Memory Gym 1.0.2 with the software in Appendix D. We installed its wheel without dependencies and used the versions in Appendix D. Only the command count changes. Decode the avatar on a blank at tick 3. Take one $84\times84$ RGB image at $4j$ for each zero-based command $j$. For chronological reads spend at $4j+3$. For each reversed pair read the second image on arrival, then the first one tick later. Read an unpaired last image at $4j+3$. For $l=3,5,7,10,12,16$ use 512 seeds per length from $20100000+1000l$. The simulator wrapper processes stored display images in causal order. It shares an execution across identical commitments on the same seed, checking start and image digests on replays. It never supplies a seed to the decision rule.
+
+Commit before movement at tick $4l$. Turn and step, or stay. Count positive command rewards and require $l$ such rewards, since the native success flag can also fire on a final error. In every replay the count matched the correct prefix length. There were 13,142 distinct seed--commitment runs over 3,072 seeds including controls, 8,074 at length ten. 
+
+\block{Exact short cases}
+For any history, try each available index, partition the compatible words by the next filtered report and sum the children's optimal joint masses. A leaf returns its greatest word mass. Maximize over indices, conditional on the known start. For the following percentages the camera bank and the time to inspect it are unrestricted. The fixed column optimizes one common order. The next optimizes one per start.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Length & Chronological & Fixed & Per start & Adaptive\\
+\midrule
+3 & 87.9164 & 89.5653 & 89.5653 & 89.5653\\
+4 & 66.7237 & 72.1263 & 72.1487 & 72.2384\\
+5 & 44.0943 & 52.5236 & 52.5946 & 52.9176\\
+6 & 25.8313 & 34.6689 & 34.7600 & 35.4855\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\block{Scope of the two panels}
+For the earlier panel only the two primary full-report paired changes at length ten use the paired intervals in Appendix F. All alternate orders, different readout channels and ablations are descriptive. Previews are withheld from the short controls above, so the percentages cannot be compared with the upper envelope in Table 1 as if the information budgets were the same.
+
+\newpage
+\head{E}{Selection and exact whole-word success}
+\block{Full feedback with previews}
+White pixels at $(34,42),(41,34)$ in PyGame $(x,y)$ order identify horizontal and vertical arrows. Neither means stay. Full decoding matches the $22\times22$ white mask. These probes depend on the renderer. For each of $2^{10}$ binary movement masks, compute the read set with the preview rule in the text. The following recursion specifies the complete enumeration for one slot. Let $W$ be the set of moving indices. Begin with an empty pool $B$ and output $A$. At index $i=0,\ldots,9$:
+\begin{enumerate}
+\item Add $i$ to $B$. If deferring and $i\in\{1,3,6,8\}$, read now.
+\item If two remain, drop the oldest stay if present, otherwise the oldest frame.
+\item If $i\in\{4,9\}$, or if using immediate grants and $i\in\{0,2,5,7\}$, read now.
+\end{enumerate}
+A read removes the oldest member of $B\cap W$ if possible, else the oldest frame, adding its index to $A$. Return $A\cap W$. FIFO returns $W\cap\{0,2,4,5,7,9\}$ on either clock. The inclusions FIFO $\subseteq$ immediate priority $\subseteq$ deferred priority, restricted to moving indices, were strict for 700 and 399 masks respectively, never reversed. A richer report therefore determines every weaker report for a fixed sequence. This conclusion uses perfect classification and full feedback.
+
+\block{Exact arithmetic}
+Maintain a vector of maximum path masses over the 25 possible endpoints per history. Initially only the known start has weight 1. A legal transition at cell $v$ multiplies by $60/d(v)$, where $d(v)$ is its degree including stay. Group by emitted data and maximize per endpoint. For the six-read policy condition on a stay/move mask by restricting transitions, without renormalizing. At the end sum the maximum entry of each vector. Divide the total across starts by $25\cdot60^{10}$. For static sets group by direction at reads and preview elsewhere. Optimize the resulting mass per start over all six-element sets. The best common set is indices $4,\ldots,9$, giving 51.3519\%. Some choices in this comparison violate physical storage or deadlines.
+
+See \code{phase20/design.py} and the separate check in \code{adversarial/paths.py}. The latter enumerates 18,473,786 paths from six representative starting cells, weighting by orbit sizes. The earlier panel had a different, post hoc best common set with 276 wins.
+
+\block{Allowing adaptive access without early previews}
+For start $v$, index set $I$ and precise answers $a$, let $B(I,a)$ at $|I|=6$ equal the sum over preview strings of the maximum joint word mass consistent with both kinds of reports, conditional only on $v$. Use zero for empty cells. For smaller sets evaluate
+\[
+ B(I,a)=\max_{j\notin I}\sum_{d} B(I\cup\{j\},a\cup\{j\mapsto d\}).
+\]
+No previews enter the maximization. Answers determine all inferred constraints. The order leading to a given partial assignment imposes no further restrictions for a deterministic policy. Each terminal tensor sums to the corresponding static value, checked by \code{adaptive.py}. Averaging $B(\varnothing,\varnothing)$ over starts gives $0.525981182$ rounded to nine decimals.
+
+\newpage
+\head{F}{Bounds, error models and checks}
+\block{Order bounds}
+For each start, group paths by endpoint, direction set and counts of departures at degrees 3, 4 and 5. A group has a common path mass. Sum counts over endpoints, then fill the quota $L_U$ from largest masses down within each direction set. For the refinement at length ten, fix the first two queried indices $i,j$ and actual directions $a,b$ there. These two directions are known from the two reports even if $b=a$. Within a direction set $U$, put $v=|U|-|\{a,b\}|$. At most $v!\binom{8}{v}$ different transcripts remain. Sum the largest masses up to this quota within each $(a,b,U)$ group. Sum over $b,U$ before maximizing over $j\ne i$ for each $a$, then sum over $a$ before maximizing over $i$. This respects which choices can depend on earlier reports.
+
+With just six reads and no preview, after fixing the same prefix let $r=|\{a,b\}|$. Ignore $U$ and take the top masses per pair using $\sum_{u=0}^{5-r}\binom{4}{u}(5-r)!/(5-r-u)!$ as quota. The corresponding full quota is $5^4$. This gives upper bounds 1.112\% and 4.889\% respectively. Previewed policies have more observations.
+
+For the exact chronological and pair calculations, group the maximum-weight vectors of Appendix E by seen directions and proportional entries, adding scale factors. Branch on one command or two in time order, applying the filter in the selected order. Exhaustive words through length eight agree. For the bound in Appendix J, enumerate six-step paths by start, endpoint and preview string. Sum maxima over the last two coordinates and take the largest start total. For horizontal, vertical and stay this gives $0.70774453$ rounded upward. See \code{phase20/exact/} and \code{coarse.py}.
+
+\block{Noise and paired comparisons}
+Independently substitute a uniform other preview class with probability $p$ and a uniform other direction on precise reads with probability $e$, before suppression. Share random draws by seed and index. The controller knows $p,e$. Multiply the transition prior by the preview likelihood and the probability that the noisy direction lies in the reported set (all labels already seen for a suppressed report, all five for a dropped image). Ties favor right, down, left, up, stay in that order. Selection and eviction depend only on observed symbols. For the earlier panel the two paired intervals use the sample standard deviation of 512 outcome differences and normal multiplier 2.2414 for two comparisons. These approximate intervals concern generator draws with the policy fixed. All other contrasts and exact comparator searches are exploratory.
+
+\newpage
+\head{G}{Additional diagnostics on the earlier panel}
+\block{Sensitivity of the six-read comparison}
+Each entry counts whole episodes out of the same 512 at length ten. Both FIFO and priority may exploit the preview in final decoding. These interventions use one slot, the deferred schedule and the two-bit preview. Errors are injected after template matching. Preview noise is on the three-class label.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ (\%) & $e$ (\%) & Full FIFO & Full priority & New FIFO & New priority\\
+\midrule
+0 & 0 &225&313&164&185\\
+0 & 5 &205&282&155&178\\
+0 &15 &156&214&123&149\\
+5 & 0 &190&259&127&146\\
+5 & 5 &147&196&101&117\\
+5 &15 &94&136&72&91\\
+\bottomrule
+\end{tabular}
+\end{center}
+With full reports and zero errors, using no preview, the first bit alone, both bits, or three bits gave 17, 107, 313, 476 wins for priority. The three-bit variant separates up from down by replacing the vertical test with tests at $(33,39),(34,43)$. The corresponding FIFO counts were 17, 74, 225 and 349. The four levels also change the final decoder's information. No conversion of pixels to computational cost is assumed.
+
+An additional new-only heuristic counts distinct reports possible within a preview class given directions already reported. With no errors and two bits it won 195 times on the deferred schedule and 197 with immediate grants. The latter exceeds deferred priority's 185. Thus the value of deferral depends on the selection rule and feedback.
+
+
+\block{Interpretation}
+These perturbations operate on discrete outputs. In particular, the first two pixels alone are sufficient for perfect preview classification only on the specific clean renderer. Even the noisy channels are matched by a decoder informed of their error rates. Transfer to a different display calls for a new observation model. Earlier runs at other sequence lengths supply controls for the information bounds in Appendix J. The main timing comparison uses independent full reports without any suppression.
+\newpage
+\head{H}{Ten queries of a filtered stream}
+\block{A joint recurrence with exact weights}
+Give the reader the start and all previews before its first choice. Fix them. Let $H,V$ be the sets of legal sign strings along the horizontal and vertical axes. Their Cartesian product contains each compatible word exactly once. Stays are fixed. For each pair let $w(u,v)$ be the product of $60/d$ over the ten departures, including stays. The degree $d$ includes stay. We use the true joint weights, without assuming independent axes.
+
+A history selects $X\subseteq H$, $Y\subseteq V$ and sets $D_X,D_Y$ of signs seen on each axis. A query changes only one of the two sets of strings and its corresponding sign inventory. Every member of $X\times Y$ produces the recorded answers under the deterministic history. This follows step by step since the next index is a function of the preceding reports.
+
+If both signs on an axis have been seen, all its future reports are empty. Otherwise a coordinate carrying both signs among the surviving strings must be unread, and querying it splits the set according to the sign. The two signs give distinct reports, including when one sign now returns empty. A constant sign gives a known report and may be skipped. To simulate a controller that read it, remember the sign internally, suppress any subsequent first report it would have suppressed, and never reuse its coordinate. Stays can likewise be simulated.
+
+At a node with no split left, return $\max_{X\times Y} w$. Otherwise try every possible split on either axis. Add the two child values after updating the queried inventory and maximize over splits. The value dominates stopping because a split can be ignored. The previous observations prove completeness by induction on the remaining informative positions. Randomization cannot help. Sum the root masses over previews and starts and divide by $25\cdot60^{10}$.
+
+\block{Computation and scope}
+The exact optimum is
+\[
+ \frac{4809106743992179}{8748000000000000} = 0.549737853679947\ldots
+\]
+The implementation in \code{factorcheck/joint.js} uses exact integer arithmetic within each preview and arbitrary precision for accumulation. A separate implementation (\code{joint_verify.py}) batches previews by move counts, retaining even constant queries when they change the inventory. All six orbit numerators agree. A direct search with explicit unread indices agrees through six commands. There are 67,818,453 legal ten-step start--word pairs. We count each with its generator probability.
+
+The bound in Appendix J concerns arbitrarily long sequences. With the two-bit preview, the untruncated bound at ten is about 19,495 and it first drops below one at length 456. The ten-step comparison instead uses this finite recurrence. Restricting the first two queries as in Appendix F gives a 5.886\% upper bound without previews.
+
+\newpage
+\head{I}{What can go wrong with an extra report?}
+\block{Separating selection from eviction}
+Keep the deferred six-read schedule, one raw slot and a common maximum posterior decoder with all previews. A read takes the oldest image unless selection priority is enabled, in which case it takes a moving image first. Overflow discards the oldest unless eviction priority is enabled, in which case a stay is discarded first. Ties always favor the oldest. The entries below are exact probabilities under full reporting, rounded to percentages.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Evict oldest & Evict stays first\\
+\midrule
+Read oldest & 43.1656 & 55.4009\\
+Read moves first & 53.9367 & 61.3114\\
+\bottomrule
+\end{tabular}
+\end{center}
+Changing only eviction adds 12.24 percentage points with oldest-first reads and 7.37 with move-first reads. Even the eviction-only policy beats the relaxed 52.5981\% optimum that withholds previews from the selector. The relaxed selector may inspect any six distinct frames, adapting to all previous precise directions. The decoder receives all previews. A separate direct enumeration checked its terminal masses and optimal value against the vector recursion in Appendix E. See \code{ablate.py} and \code{audit_adaptive.py}. Optimizing over all early policies, including sign-dependent decisions, gives the higher value in Table 1.
+
+
+\block{A loss in the same game}
+For new-only reporting and either clock, the priority rule still selects moving indices in chronological order. It always reads the oldest moving frame available, with earlier discarded frames permanently unavailable. Stays cannot suppress moves. Extend the recursion of Appendix E by the inventory of reported movement directions. A known direction emits an empty report. Unread directions leave the inventory unchanged. With these previews, chronological reads of all ten give 34.5849\%, compared with 35.1110\% under deferred priority with six reads. This compares particular policies. More optional reads can never lower the optimal value.
+
+Across the 1,024 movement masks, deferred priority versus immediate priority improves full-report successful mass on 399, reduces it on none and ties on 625. With new-only reports the counts are 321, 78 and 625. The gains sum to $+0.57244$ percentage points and losses to $-0.21931$, under the actual path probabilities.
+
+For the mask \code{0110010101}, with 1 denoting a move, the immediate policy reads indices $0,2,4,5,7,9$. Deferral replaces the known stay at 0 with a move at 1. If the moves at 1 and 2 are right and left, both horizontal signs are now suppressed at 5. Previously a horizontal query at 5 could still distinguish them. Conditional success over this mask falls from 69.8899\% to 68.7698\%. See \code{repeat.py} and \code{mask_effect.py}. This loss illustrates why an inclusion of selected indices no longer implies an inclusion of recoverable information.
+
+\newpage
+\head{J}{Limits of first-occurrence reports}
+Take the same grid and scoring rule as in Section 4, with $l$ commands and no movement feedback before commitment. A new-only report means a first occurrence in the order of decoding. The direction set includes stay. All orders below can use the known start.
+
+\paragraph{No preview.}
+Without previews, allow arbitrary adaptive access to the $l$ frames, at most once each. With new-only reports the optimal whole-sequence success is $\Theta(l^4 3^{-l})$. For a fixed start, group words by their exact direction set $U$. In each group sum the largest
+\[
+ L_U=|U|!\binom{l-1}{|U|-1}
+\]
+word probabilities, or all if fewer. Summing over groups and averaging over starts upper bounds success.
+
+\emph{Proof.}
+Relax storage and pad any stopping rule with ignored reads of all remaining indices. A fixed random tape and past reports determine each next index. A complete transcript reveals $U$, the order of its first reports and their positions, beginning at read one. Every other report is empty. Each transcript can identify at most one word correctly. The top-mass bound follows, as in fixed-length coding (Kostina and Verd\'u, 2012). Summing $L_U$ gives $O(l^4)$ and every path has mass at most $3^{-l}$ given its start.
+
+For a matching lower bound read chronologically from a corner. Stay once and walk the perimeter in either direction, four steps per edge. Insert $l-17$ further stays in any allocation over the initial corner and the four arrivals at corners. The first reports identify the orientation and all five counts. These distinct transcripts each admit a path of mass $3^{-l}(3/4)^{12}$, with twelve noncorner departures. There are $2\binom{l-13}{4}$ such transcripts per corner, and corner starts have probability $4/25$. \fin
+
+\paragraph{Any fixed noninjective preview.}
+If $g$ merges even two directions, whole-sequence success is at most
+\[
+ \min\left\{1,\ \left(\sum_U L_U\right)\rho^{\lfloor l/6\rfloor}\right\},
+ \qquad \rho<1.
+\]
+Here $\rho$ is the maximum, over initial cells, of the optimal probability of guessing six commands given all six previews and the ending cell. It is below $0.708$ for the two-bit preview.
+
+\emph{Proof.}
+Give the controller all previews upfront and all six-step block boundaries, even revealing the leftover suffix. For a fixed start and given previews and boundaries, the maximum joint word mass factors across blocks. Summing over previews and endpoints from the last block backward costs a factor at most $\rho$ per block. Conditional on these observations there are at most $\sum_U L_U$ additional reports counting distinct complete transcripts, by the preceding count. Multiply the maximum mass by this count before summing.
+
+From any start, take four steps to the center, padding with stays. Execute the two merged directions in either order. These paths have identical previews and endpoint, yet differ and each has probability at least $5^{-6}$. Hence $\rho\le1-5^{-6}$. Appendix F gives the finite calculation. \fin
+
+This uses the splitting and merging of projected Markov paths (Geiger and Temmel, 2014). It bounds guessing probability even after adaptive first reports. For the two-bit preview the bound first falls below one at length 456 (Appendix H). With an injective preview, no precise reads are needed.
+
+
+\end{document}

@@ -1,0 +1,30 @@
+\newpage
+\head{C.2}{Matching the count prior and varying the read times}
+\block{What the control retains}
+Initialize a count of one at each of the 25 cells with zero moves. Propagate each count from $v$ along every legal command, multiplying by $60/\deg(v)$ and incrementing the move count for a non-stay. Sum over final cells after ten steps and divide by $25\cdot60^{10}$ to obtain $\pi_m$. Draw $m$ with this law but do not reveal it. Each mask of size $m$ has mass $\pi_m/\binom{10}m$. Given the mask, the move signs are independent fair bits. No spatial legality constraint remains.
+
+For a block of length $\ell_i$, the number of placements of $j$ moves weighted by twice the hit indicator plus the miss indicator is $2\binom{\ell_i}{j}-\binom{\ell_i-s_i}{j}$. Therefore Theorem 4 gives
+\[
+ P_d=\sum_{m=0}^{10}\frac{\pi_m}{2^m\binom{10}{m}}[z^m]
+ \prod_i\left(2(1+z)^{\ell_i}-(1+z)^{\ell_i-s_i(d)}\right).
+\]
+The rule uses no count information. In a separate recursion for both named schedules, give each of the 1,024 masks its mass divided by $2^m$. At each observation partition the possible masks by the revealed bit. Maximize the continuation over feasible choices within each cell. Multiply the continuation by two for each precise hit, since future mask beliefs are independent of its sign. The immediate values agree at all delays. See \code{phase21/follow/bridge.py} and \code{phase22/match.py}.
+
+\block{Sensitivity to the prior}
+Peaks below use right endpoints. Counts zero and ten give constant curves. In particular \emph{any} mixture supported on counts four through eight gives the same five unique peaks as the matched prior. This follows by linearity of the preceding formula, since the maximizing increment is common and strict.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Lengths & $m=1,2$ & $m=3$ & $4\le m\le8$ & $m=9$\\
+\midrule
+$2,2,2,2,1,1$ or $3,2,2,1,1,1$ & 2 & 2 & 2 & 2\\
+$3,3,1,1,1,1$ & 2,3 & 3 & 3 & 3\\
+$4,2,1,1,1,1$ & 2 & 2 & 2 & 2,4\\
+$5,1,1,1,1,1$ & 2 & 2 & 5 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\block{Exact grid comparisons}
+Use all five-cut subsets of the nine gaps. Cache equal continuations with the same remaining cut times and physical state, retaining separate entries for each visible label history. Compare to a recursion run separately per schedule. Both use the same path representation. The $126\times 11\times 6$ start-class masses agree. Average representatives $0,1,2,6,7,12$ in row-major order with weights $(4,8,4,4,4,1)/25$. Rank differences before rounding. The smallest margin between the largest and next largest loss is 0.341 percentage points on $(1,1,1,1,1,5)$.
+
+Compare each schedule to each neighbor obtained by swapping an adjacent increasing pair of lengths. Among $200\times11\times6$ start-conditional differences, 1,040 are negative and 138 are zero. At start $(1,1)$ and delay one, replacing $(1,3,2,2,1,1)$ by $(3,1,2,2,1,1)$ costs 2.246 points. The uniform-start ordering in Section 4 uses only the weighted comparisons. See \code{phase22/sweep/} and \code{phase22/crosscheck.py}.

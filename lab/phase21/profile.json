@@ -1,0 +1,7 @@
+{
+  "seconds": 71.01603239999986,
+  "peak_working_set_bytes": 1807872000,
+  "seconds_tick": 0.1,
+  "configs": 132,
+  "job": "delays.py all 6 start orbits, 11 delays, 2 clocks including enumeration"
+}

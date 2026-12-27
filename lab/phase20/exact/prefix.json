@@ -1,0 +1,122 @@
+[
+  {
+    "n": 3,
+    "budget": 3,
+    "fresh_n_prefix": {
+      "exact": "33587/37500",
+      "decimal": 0.8956533333333333
+    },
+    "fresh_budget_pooled": {
+      "exact": "3081/3125",
+      "decimal": 0.98592
+    },
+    "fresh_budget_prefix": {
+      "exact": "3021/3125",
+      "decimal": 0.96672
+    },
+    "full_budget_pooled": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "full_budget_prefix": {
+      "exact": "1",
+      "decimal": 1.0
+    }
+  },
+  {
+    "n": 4,
+    "budget": 4,
+    "fresh_n_prefix": {
+      "exact": "9962669/13500000",
+      "decimal": 0.7379754814814815
+    },
+    "fresh_budget_pooled": {
+      "exact": "14449/15625",
+      "decimal": 0.924736
+    },
+    "fresh_budget_prefix": {
+      "exact": "13787/15625",
+      "decimal": 0.882368
+    },
+    "full_budget_pooled": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "full_budget_prefix": {
+      "exact": "1",
+      "decimal": 1.0
+    }
+  },
+  {
+    "n": 5,
+    "budget": 5,
+    "fresh_n_prefix": {
+      "exact": "471734353/810000000",
+      "decimal": 0.5823880901234568
+    },
+    "fresh_budget_pooled": {
+      "exact": "50513/62500",
+      "decimal": 0.808208
+    },
+    "fresh_budget_prefix": {
+      "exact": "11186641/15000000",
+      "decimal": 0.7457760666666666
+    },
+    "full_budget_pooled": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "full_budget_prefix": {
+      "exact": "1",
+      "decimal": 1.0
+    }
+  },
+  {
+    "n": 6,
+    "budget": 6,
+    "fresh_n_prefix": {
+      "exact": "7026696383/16200000000",
+      "decimal": 0.433746690308642
+    },
+    "fresh_budget_pooled": {
+      "exact": "121977/200000",
+      "decimal": 0.609885
+    },
+    "fresh_budget_prefix": {
+      "exact": "331366517/600000000",
+      "decimal": 0.5522775283333333
+    },
+    "full_budget_pooled": {
+      "exact": "1",
+      "decimal": 1.0
+    },
+    "full_budget_prefix": {
+      "exact": "1",
+      "decimal": 1.0
+    }
+  },
+  {
+    "n": 10,
+    "budget": 6,
+    "fresh_n_prefix": {
+      "exact": "12357024708886091/209952000000000000",
+      "decimal": 0.058856427701979935
+    },
+    "fresh_budget_pooled": {
+      "exact": "4373009/364500000",
+      "decimal": 0.01199728120713306
+    },
+    "fresh_budget_prefix": {
+      "exact": "1556017979/139968000000",
+      "decimal": 0.011116955154035208
+    },
+    "full_budget_pooled": {
+      "exact": "788540953/15552000000",
+      "decimal": 0.050703507780349794
+    },
+    "full_budget_prefix": {
+      "exact": "3041150783/62208000000",
+      "decimal": 0.04888681171231996
+    }
+  }
+]

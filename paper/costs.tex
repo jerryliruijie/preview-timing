@@ -1,0 +1,18 @@
+\newpage
+\head{B.2}{Running a policy and computing its value}
+\block{A queue for the terminal policy}
+In \code{phase21/lag/lag.py} a queue holds pending indices in arrival order. A known move is protected and never goes back into the queue. If the queue head is due when a label arrives, pop it and protect it if it is a move. If the label belongs to a rejected frame, ignore it. Admit the new frame if space permits, filtering it at once when $d=0$. With a list for the protected positions, this uses $O(K)$ handles and amortized constant work per arrival. Materializing the entire list of survivors, as in the reference interface, adds up to $O(K)$ time per call. The final label sequence and the output word have their own storage cost.
+
+\block{Evaluating the histogram}
+The coefficient in Appendix A can be computed without enumerating masks. For a given cut, let $D_x$ count suffixes that hit exactly $x$ columns. Let $A_s$ count pairs of a suffix mask and a size-$s$ set of columns containing every hit column. A suffix with $x$ hits occurs $\binom{h-x}{s-x}$ times. Alternatively, choose $a'$ of the $c$ longer columns and $s-a'$ of the other columns. Using the local notation of Appendix A,
+\[
+ A_s=\sum_{a'=0}^s \binom c{a'}\binom{h-c}{s-a'}\binom{g+as+a'}w,\qquad
+ D_s=A_s-\sum_{x=0}^{s-1}D_x\binom{h-x}{s-x}.
+\]
+Out-of-range binomials vanish. Solve in ascending order for $0\le s\le r=\min(h,w)$. This takes $O((r+1)^2)$ binomial and arithmetic operations per cut. There are at most $F+1$ cuts, only one if $u=0$. Counts fit in $O(N)$ bits because at most $2^{N+h}$ pairs are counted. The final probability uses integers with $O(N+m\log q)$ bits. Larger operands cost more per operation. Testing either inequality of Theorem 2 needs only $O(K)$ floor terms.
+
+\block{During the stream}
+The early rule of Theorem 3 uses a priority queue supporting both smallest and largest deadlines. Each move enters and leaves at most once. After sorting public events, servicing a specified mask takes $O(N\log(N+1))$ queue work plus a scan of the calendar. Evaluating the early expectation by direct enumeration visits $\binom Nm$ masks. At the late endpoint the hypergeometric sum has at most $R+1$ terms. For reset blocks the coefficient formula in C.2 generalizes by replacing 2 with $q$ and the subtraction factor 1 with $q-1$. Multiplying successive polynomials by direct convolution takes $O(N^2)$ arithmetic operations for one delay.
+
+\block{Dependent paths}
+With $J$ possible terminal index sets, storing every dense table costs $J5^B3^{N-B}$ entries. Building them by direct enumeration requires one update per legal word per set, plus indexing. A reset schedule has $J=\prod_i\ell_i$. The two named schedules have $J=16$ and 64. The intermediate arrays depend on the feasible histories. The full solver also stores paths, labels and intermediate arrays. The compiled controller instead looks up decisions by reported history. Neither its table nor the solver's memory is included in the raw image capacity.

@@ -1,0 +1,493 @@
+{
+  "common_ttl": {
+    "calendars": 6112,
+    "assignments": 471208,
+    "masks": 291152,
+    "ordered_cut_masks": 291152,
+    "budget_mask_pairs": 1960896,
+    "strictness_checks": 251752,
+    "strict_gaps": 104380
+  },
+  "individual_deadlines": {
+    "calendars": 17064,
+    "assignments": 193744,
+    "masks": 258672,
+    "ordered_cut_masks": 93712,
+    "budget_mask_pairs": 1279776,
+    "strictness_checks": 409968,
+    "strict_gaps": 111511,
+    "arrival_order_losses": 6005
+  },
+  "batches_variable_capacities": {
+    "calendars": 20169,
+    "assignments": 113300,
+    "masks": 132192,
+    "ordered_cut_masks": 119556,
+    "budget_mask_pairs": 502524,
+    "strictness_checks": 269487,
+    "strict_gaps": 52455,
+    "arrival_order_losses": 220
+  },
+  "decision_trees": {
+    "states_across_trees": 1283487,
+    "trees": 19960,
+    "paired_checks": 9980
+  },
+  "examples": {
+    "wrong_read": {
+      "inclusive_windows": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reads": [
+        0,
+        1,
+        1
+      ],
+      "keep": [
+        1,
+        1,
+        1
+      ],
+      "budget": 2,
+      "B_star": 2,
+      "maximal_size_sets": [
+        [
+          1,
+          2
+        ]
+      ],
+      "all_active_oldest": [
+        1
+      ],
+      "all_active_edf": [
+        2,
+        1
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "wrong_eviction": {
+      "inclusive_windows": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reads": [
+        0,
+        0,
+        1
+      ],
+      "keep": [
+        1,
+        1,
+        1
+      ],
+      "budget": 2,
+      "B_star": 1,
+      "maximal_size_sets": [
+        [
+          1
+        ]
+      ],
+      "all_active_oldest": [],
+      "all_active_edf": [
+        1
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "3/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    "wrong_eviction_live": {
+      "inclusive_windows": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "reads": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "keep": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "budget": 2,
+      "B_star": 2,
+      "maximal_size_sets": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "all_active_oldest": [
+        2
+      ],
+      "all_active_edf": [
+        3,
+        1
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "5/6"
+        ],
+        [
+          "5/6",
+          "2/3"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    "unique_maximum": {
+      "inclusive_windows": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "reads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "keep": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "budget": 2,
+      "B_star": 2,
+      "maximal_size_sets": [
+        [
+          1,
+          3
+        ]
+      ],
+      "all_active_oldest": [
+        2
+      ],
+      "all_active_edf": [
+        3,
+        1
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "5/6"
+        ],
+        [
+          "2/3",
+          "2/3"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    "ignore_storage": {
+      "inclusive_windows": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "reads": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "keep": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "budget": 2,
+      "B_star": 1,
+      "maximal_size_sets": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "all_active_oldest": [
+        2
+      ],
+      "all_active_edf": [
+        2
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    "read_at_first": {
+      "inclusive_windows": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reads": [
+        1,
+        0
+      ],
+      "keep": [
+        1,
+        1
+      ],
+      "budget": 1,
+      "B_star": 1,
+      "maximal_size_sets": [
+        [
+          1
+        ]
+      ],
+      "all_active_oldest": [
+        1
+      ],
+      "all_active_edf": [
+        1
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "3/4",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    "read_at_second": {
+      "inclusive_windows": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "reads": [
+        0,
+        1
+      ],
+      "keep": [
+        1,
+        1
+      ],
+      "budget": 1,
+      "B_star": 1,
+      "maximal_size_sets": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "all_active_oldest": [
+        1
+      ],
+      "all_active_edf": [
+        1
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "3/4"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    },
+    "batch_variable": {
+      "inclusive_windows": [
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "reads": [
+        0,
+        2,
+        0,
+        1
+      ],
+      "keep": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "budget": 3,
+      "B_star": 3,
+      "maximal_size_sets": [
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "all_active_oldest": [
+        2,
+        3,
+        4
+      ],
+      "all_active_edf": [
+        3,
+        2,
+        4
+      ],
+      "q2_by_m_early_late": [
+        [
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "7/8"
+        ],
+        [
+          "11/12",
+          "3/4"
+        ],
+        [
+          "3/4",
+          "5/8"
+        ],
+        [
+          "1/2",
+          "1/2"
+        ]
+      ]
+    }
+  }
+}

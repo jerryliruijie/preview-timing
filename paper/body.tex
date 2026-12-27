@@ -1,0 +1,98 @@
+\begin{abstract}
+A preview can arrive before an agent answers yet too late to save the frame it needs. We fix the previews available at decoding and vary when they can guide retention and precise reads. For uniform move locations, independent fair signs and terminal reads, we characterize every strict loss in optimal whole-word success. With one slot and one read per pair, success tends to one at delay one and zero at delay two for $L$ pairs and $m\to\infty$ moves with $m=o(\sqrt L)$. Resetting the slot after each block read makes block order irrelevant under this prior. In Mortar Mayhem Grid, moving a five-frame block from first to last shifts the largest start-averaged loss from increment five to two. Future evidence can reverse a retention choice. Even fixing each delay's original policy, showing later commands only to the decoder can shift the peak.
+\end{abstract}
+
+\section{Introduction}
+A game displays ten commands before the player can move. A glance reveals that an arrow is horizontal. A closer look reveals whether it points left or right. If only one image can be saved for that closer look, when does the agent need the first piece of information?
+
+Cheap features already guide expensive measurements \citep{Bolukbasi2017,Wu2019LiteEval}, and streaming agents learn which frames to retain \citep{Han2019,Ko2026}. Changing when an observation becomes available is a classical value-of-information comparison \citep{Shachter1999}. In our comparison all decoders see every preview. Only inspectable images count against storage. A late label can still guide reads after storage locks. With reads during the stream it can arrive after the last read.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{preview.pdf}
+\caption{Every decoder receives all previews. (A) The first preview still helps if it arrives with the second frame. (B) Exact optima for ten commands. The lower schedule resets the slot after each read. Postponing four reads by one tick allows carryover (upper curve). Each delay step spans four ticks.}
+\label{fig:preview}
+\end{figure}
+
+Consider one stay and one move in random order. A preview says move or stay. A single precise read of the survivor reveals the sign of a move, equally likely left or right. If the first preview arrives as the second frame appears, the agent can save the move and win with certainty. One arrival later the agent has kept the move only half the time. On the other half it must guess. Success falls to $3/4$ (Figure~\ref{fig:preview}A).
+
+A pending frame takes a slot. Among two such frames the older one will release its slot earlier if its preview says stay. For exchangeable frames we can count the admissions each slot permits and determine when an extra interval removes a valuable choice.
+
+Grid boundaries constrain directions. We solve both schedules anew under the game prior (Figure~\ref{fig:preview}B). On the deferred schedule, using previews only for eviction beats the best late selector with unlimited storage by 2.80 points.
+\begin{itemize}
+\item We give the last lossless delay and a test for each later drop when precise reads come at the end.
+\item With reads during the stream we characterize the value of early selection and show that one more interval can cost nearly the entire success probability.
+\item We separate retention and decoding effects and replay two schedules in the native game.
+\end{itemize}
+
+\section{How Long Can a Preview Wait?}
+\label{sec:terminal}
+We first isolate retention. An agent observes a stream of $N$ frame handles. A handle alone reveals its index. Its underlying symbol is zero for a stay, or one of $q\ge2$ signs for a move. A preview gives the move bit. A precise read reveals the symbol. The move set $S$ is uniform over subsets of size $m$, and the $m$ signs are independent uniform draws, independent of $S$. The agent wins if its entire output word is correct.
+
+For integer delay $d\ge0$, at time $t=1,\ldots,N$ the agent receives frame $t$ and, if $t>d$, the preview of frame $t-d$. It may keep up to $K$ frames from the union of its old store and the new arrival. It can reject the arrival. Discards are irreversible. Previews arrive even for discarded frames, and the agent may remember labels and read reports without limit. Only inspectable raw images consume slots. After the last retention decision the store locks. The agent receives all outstanding previews and may precisely read up to $B$ retained frames. Thus even at $d=N$ the agent can target moves \emph{within} its final store. We take $1\le B\le K\le N$ and $1\le m\le N$. With zero reads or zero moves, success is $q^{-m}$.
+
+Write $P_d$ for optimal success, $b=\min(B,m)$ for the useful read limit and $F=N-m$ for the number of stays. Even a fully informed choice of frames can reveal at most $b$ signs. Put $e=K-b+1$, the fewest slots that must fail to hold moves for this target to be missed.
+
+\paragraph{Theorem 1 (last lossless delay).}
+Let $a=\lfloor F/e\rfloor$. The largest delay for which $P_d=P_0=q^{b-m}$ is
+\[
+ d_{\rm safe}=
+ \begin{cases}
+ \infty & a=0,\\
+ e+\lfloor(m-b)/a\rfloor & a>0.
+ \end{cases}
+\]
+One optimal policy keeps known moves, discards known stays and fills remaining slots with the \emph{oldest} pending frames. The same policy maximizes every tail probability of the final move count, without knowing $m$ or $B$.
+
+With one slot, delay one preserves the zero-delay optimum, only $1/q$ for two moves. By the time the next arrival can cause a conflict the previous preview has arrived. More generally, $e$ counts slack at the end and $m-b$ counts moves the agent can afford to miss. For $N=10$, $m=4$, $q=2$, $K=4$ and $B=3$, a delay of two can cost a move but cannot cost a useful read. With delay three, six of the 210 masks do cost a useful read. Optimal success falls from $1/2$ to $69/140$.
+
+\subsection{Why the Oldest Unknown Frame Wins}
+Conditional on the final mask and a transcript with reads of $j$ distinct moving positions, changing any unread signs leaves that transcript unchanged. This holds for adaptive reads by induction on the reported answers. The $q^{m-j}$ completions are equiprobable. If $X_d$ counts moves retained by the stated policy, its success after reading as many moves as possible is
+\begin{equation}
+ q^{-m}\E\big[q^{\min(B,X_d)}\big].
+ \label{eq:pay}
+\end{equation}
+We prove optimality for any nondecreasing payoff of the retained count. The policy uses amortized constant queue work per arrival (Appendix B.2).
+
+\emph{Protect known moves.} Simulate a policy that discards a known move, but protect that move and keep as much of the simulated store as possible. The real store misses at most one simulated frame at any time. A new arrival is available to both policies and both receive all previews, so an earlier missing frame is the only possible inherited deficit. If none is missing, at most one omission creates room for the protected move. At the end that move offsets any one missing frame. Apply this exchange to each omitted known move until all fit or the store is full, preserving those already chosen. Known stays can be discarded. Fill spare slots with pending frames since one can always ignore them.
+
+\emph{Compare pending frames.} Induct backward from the last retention decision, where no future actions remain before lock. Assume that at every possible next history the proposed policy is optimal. The preceding exchanges reduce the current choice to which pending frames to keep. Both choices under comparison now use the same optimal continuation. Conditional on the observed history, unseen bits are exchangeable. Assign the same sequence of bits sampled without replacement to each policy's selected pending frames in order of age, oldest first, then to future admissions in order. This couples \emph{admission ranks}. Both continuations ignore the previews of rejected frames. Admission times thus depend only on previously admitted bits. Deferred assignment of the remaining bits to rejected positions preserves each policy's marginal law. This step uses the induction hypothesis, since an arbitrary continuation could have used those rejected previews.
+
+In this coupling a pending move occupies its slot forever, while a pending stay from $i$ frees it at $i+d$. Choosing older frames makes each paired release time weakly earlier. Sort the release times, assigning $t+1$ to free slots. With previous admission at $s$ (initially $t$), the next is at $\tau=\max(s+1,\text{first release})$. Remove the first release and insert either $\infty$ or $\tau+d$ according to the next common bit. Sorting preserves the coordinatewise order. By time $N$ the older choice has admitted at least as long a prefix. Every admitted move survives. This proves the induction for $d>0$. At zero delay all bits are known upon arrival.
+
+\subsection{Counting Opportunities}
+For $d\ge1$ let $u=\max(0,K-d)$ and $h=K-u$. If $m\le u$ all moves survive. Otherwise let $T$ be the position of the $u$th move, with $T=0$ for $u=0$. The first $u$ moves survive, and each of the following $h$ columns contributes its first move if present. Thus
+\begin{align}
+ C_i&=\{T+i+jd:\ j\ge0,\ T+i+jd\le N\},
+ \nonumber\\
+ X_d&=u+\sum_{i=1}^h {\bf1}\{C_i\cap S\ne\varnothing\}.
+ \label{eq:columns}
+\end{align}
+Here $1\le i\le h$ and $j$ is integral. When $d\le K$, through $T+d$ at most $u$ known moves and $d-1$ older pending frames occupy space before admission. Hence every arrival through that time is admitted, up to the end of the stream. All prefix stays have then left, and each of the $d$ suffix slots accepts another frame exactly $d$ steps later if its previous frame was a stay. When $d>K$, only the first $K$ arrivals start columns. The other positions in each cycle find no free slot. Equations~\eqref{eq:pay} and \eqref{eq:columns} give the full value by counting masks (Appendix A).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{columns.pdf}
+\caption{Potential admissions with $N=10$ and $K=4$. A dash means no slot can be free. Moving from delay five to six changes the indices but leaves two chances per slot. Delay seven removes the second chance for D.}
+\label{fig:columns}
+\end{figure}
+
+For $1\le j\le K$ define
+\[
+ M_j(d)=\sum_{i=j}^K\left(1+\left\lfloor(N-i)/d\right\rfloor\right).
+\]
+We claim $P_d<P_0$ exactly when $F\ge M_b(d)$. For $b\le u$, the sum covers at least the last $N-b+1$ positions, exceeding $F$. Otherwise failure to reach $b$ requires $e$ empty columns. At the earliest possible cut $T=u$, the $e$ shortest columns contain $M_b(d)$ positions in total. Delaying the cut by one costs one prefix stay and removes at most one position from those columns. This lower bound on required stays is attained by making the first $u$ frames moves and leaving those shortest columns empty whenever $F$ permits.
+
+For $d\le e$ the sum exceeds $F$. For $d\ge e$, count the first $e$ positions in each cycle of length $d$ within a string of length $N-b+1$. Write $F=ae+r$ with $0\le r<e$. The $(F+1)$st counted position would be $ad+r+1$. It fits exactly when $a(d-e)\le m-b$. This proves Theorem~1. \fin
+
+\paragraph{Theorem 2 (one more interval).}
+For $d\ge1$,
+\[
+ P_d>P_{d+1}
+ \iff
+ F\ge M_b(d+1)\ \text{and}\ M_1(d)>M_1(d+1).
+\]
+The first inequality tests whether the useful read target can be missed. The second detects a loss of sampling opportunities. Even after an initial loss, an extra interval may cost nothing. Figure~\ref{fig:columns} gives an example. For the preceding $m=4,B=3$, delays five and six both yield $2/5$, and seven yields $7/20$.
+
+\emph{Proof idea.} When $m\le u$ both delays save all moves. Otherwise cut both streams after the same $u=(K-d)_+$ moves. The longer delay still admits the first $h$ suffix frames when available. The prefix then fills $u$ slots with moves before any further admission could occur. Its columns have period $d+1$. Given $T$, permute the exchangeable suffix so each longer-delay column lies inside its shorter-delay partner. For strictness take the positive-probability cut $T=u$. Under both tests, some shortest new column has lost a position. Put a move there while leaving $e$ short new columns empty. This gives a positive-probability strict gain at delay $d$ under the coupling. Appendix A proves both directions. \fin
+

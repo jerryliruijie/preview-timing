@@ -1,0 +1,70 @@
+\head{A}{Counting and comparing preview delays}
+This supplement accompanies \emph{When Does a Preview Arrive Too Late for a Memory-Limited Agent?} Theorems 1 and 2 concern the terminal store. Throughout, a position contributes at most one precise read.
+
+\block{Exact evaluation of the columns}
+For $m>u$, fix the position $T$ of move $u$ as in Section 2. A suffix of length $n=N-T$ has $w=m-u$ moves. Write $n=ad+r$ with $0\le r<d$ (local notation). Of $h=\min(d,K)$ columns, $c=\min(h,r)$ have size $a+1$ and the others have size $a$. There are $g=n-ha-c$ ignored positions. The count of suffixes hitting $x$ columns is
+\[
+ [z^w y^x](1+z)^g
+ [1+y((1+z)^{a+1}-1)]^c[1+y((1+z)^a-1)]^{h-c}.
+\]
+A column contributes one power of $y$ for every nonempty subset and one power of $z$ per move. Multiply by $\binom{T-1}{u-1}$ and sum over $u\le T\le F+u$, or use only $T=0$ with multiplier one for $u=0$. Weight each term by $q^{\min(B,u+x)-m}$ and divide by $\binom Nm$. If $m\le u$, the count is always $m$. With $d\ge N$ it is the number of moves among the first $K$ frames.
+
+\block{Proof of Theorem 2}
+Fix $d\ge1$ and let $u=(K-d)_+$, $h=K-u$. With $m\le u$ both delays keep every move and the stated first inequality fails. Otherwise use the same $T$ for both. For delay $d+1$ and $d<K$, through $T+d$ at most $u-1$ moves are revealed and at most $d$ earlier frames are pending. Every arrival through then is admitted. At $T+d+1$ all prefix stays have left, the prefix moves occupy $u$ slots, and $d$ suffix frames are pending, subject to truncation at $N$. The next admission in each suffix slot is possible only upon its own release. Thus $h$ columns still apply with period $d+1$. When $d\ge K$ both clocks start $K$ columns at $1,\ldots,K$.
+
+For each $T$, permute the uniform suffix to nest every new column in its old partner. New column sizes never increase. If $F<M_b(d+1)$ there is no loss by Theorem 1. If $M_1(d)=M_1(d+1)$ and $d\ge K$, all corresponding lengths agree. For $d<K$, the sum over the first $d$ columns alone falls by $\lfloor N/(d+1)\rfloor>0$.
+
+Suppose both strict-loss tests hold. Then $N>K$ and $b>u$. Take $T=u$, with positive probability. An old column has shortened. For $d<K$ the old columns covered the entire suffix and the new ones omit position $d+1$ of that suffix. For $d\ge K$ use the total length test. A shortest new column has shortened too. Write $N-u=c'(d+1)+r'$. If $r'\ge h$, all new lengths agree. Otherwise $c'\ge1$ since a column shortened. Column $r'+1$ now has length $c'$ and had length at least $c'+1$.
+
+Leave $e=K-b+1$ shortest new columns empty, including this one. Put a move at one position lost from it, and one move in each of the other $b-u-1$ nonempty columns. This is possible since $m\ge b$ and $F\ge M_b(d+1)$. Fill the remaining moves outside the empty new columns. The new store has $b-1$ moves and the old one at least $b$. This gives positive probability of a strict payoff improvement with no reverse losses under the coupling. \fin
+
+\newpage
+\head{B}{Readable sets and paired arrivals}
+\block{Why individual reachability is enough in Theorem 3}
+Take first one arrival per tick, with horizon $H$. At tick $t$ let $D_t$ be the arrival's deadline, using $H$ if there is no arrival. For arrivals in nondecreasing deadline order define
+\[
+ h_t=\min\left(K_t,\sum_{s=t+1}^{D_t} c_s\right).
+\]
+Build a network with a unit source edge to the arrival tick of each eligible frame, a capacity-$c_t$ edge from tick $t$ to the sink and a capacity-$h_t$ edge from $t$ to $t+1$. Omit the last carry edge. Impose the budget by an extra edge of capacity $B$ after the sink. Simultaneous arrivals can be split into consecutive virtual ticks ordered by deadline, with service and the finite storage limit imposed at the last of them. Map a deadline to the last virtual tick of that real tick.
+
+Any schedule carries at most $h_t$ selected frames across tick $t$. They must fit in storage and be served by $D_t$. Conversely, for an integral flow, serve its selected source edges in arrival order, working whenever possible. Induction gives a backlog no larger than the flow across each carry edge. On any arrival tick $t$, the remaining prefix can be cleared by $D_t$ because the backlog is at most $h_t$ and later arrivals cannot jump ahead. Applying this to each arrival enforces all deadlines. The selected set is feasible. An augmenting path from a singleton flow to maximum flow need never revisit the source, so the singleton remains selected. If distinct maximum sets differ, pair their differences and prefer positions from one side when forming a size-$m$ mask. For $0<m<N$ the best such mask gives unequal hits.
+
+When deadlines can decrease, take three arrivals at $1,2,3$, deadlines $4,3,3$, one slot and reads at $3,4$. Each frame is individually readable, but only $\{1,3\}$ attains two reads. For $m=2$ it maximizes hits on all masks. Thus the reachability test needs an ordering assumption.
+
+\block{Finite numbers for Theorem 4}
+Among $L$ pairs let $D$ count those containing two moves. Then
+\[
+ \Pr(D=j)=\binom Lj\binom{L-j}{m-2j}2^{m-2j}/\binom{2L}m.
+\]
+Choose double pairs, then singleton pairs and their occupied positions. With $L=100,m=5,q=2$, averaging the two conditional values gives $152887/156812$ and $296037/1254496$. See \code{phase21/pairs.py} for these values and the two-command grid counterexample.
+
+\block{Independent checks}
+\code{phase21/lag/verify.py} compares unrestricted retention trees with the column calculation on 1,500 instances through $N=7$, including 638,327 states. It also compares 229,374 inventory trajectories through $N=10$ and tests boundary formulas through $N=24$. \par\noindent\code{phase21/proof/check_sparse.py} compares the deadline policy with offline enumeration on 682,016 calendar--mask cases across three overlapping grids. It checks eligible cut values on 504,420 cases and compares 9,980 pairs of early and late decision trees with the two value formulas. These counts include overlapping parameter settings.
+
+\input{exchange}
+\input{costs}
+\newpage
+\head{C}{Computing the grid optima}
+\block{Two directions of computation}
+For a given start, a word has integer weight $\prod_j 60/\deg(v_j)$. The sum is $60^{10}$. We store the sum across starts in arbitrary precision. Individual conditional sums fit in signed 64 bits. At an arrival merge histories only if they have the same future decision problem. The executable archive has three checks on the timing values.
+
+\begin{enumerate}
+\item \code{phase21/delays.py} enumerates legal words at one representative per square symmetry orbit. At a leaf, a table has six axes of size five and four of size three. Each entry is the maximum compatible weight. Index a decision by time, retained index, and set of precise indices. An array entry fixes every available preview and precise answer. Collapse outstanding previews by summation at the terminal reveal. Back up each candidate action, take the maximum pointwise, then sum over labels revealed just before the action. If a precise answer precedes a preview, there is no subsequent random branch at that preview. There are 16 possible terminal index sets on the immediate clock and 64 on the deferred clock.
+\item \code{grid.py} solves the early endpoint forward over weighted possible cells and symbols in the store. For each visible history keep only the maximum prefix weight at each such state. Lower-weight prefixes have identical feasible future observations and multipliers, so cannot win a terminal maximum. At the late endpoint precise answers are the only branches until the decoder. Compute each terminal mass by the recursion in Appendix E, retaining a separate array axis per earlier answer. Both optima match the flat path enumeration for both clocks on all six start orbits. \code{enumerate_grid.py} checks these endpoints separately.
+\item \code{grid_red/check.py} propagates possible prefixes including a queue of undisclosed previews, with its own movement and emission logic. It agrees on the 36 integer masses at $d=0,1,2$ across the six starting classes and two clocks. It also agrees with explicit history trees in 300 five-command cases.
+\end{enumerate}
+
+\block{Terminal transfer to the same grid}
+The entries below are exact percentages rounded to two decimals. Each method prioritizes known moves. At delay zero it keeps the first $K$ moves. At delay ten all labels are pending at lock, so the policies keep the first or last $K$ images. Both get all previews before the $K$ terminal reads. For each of the 1,024 move masks the chosen indices are fixed, so Appendix E's maximum-mass calculation applies. \code{transfer.py} gives all eleven delays for each $K$.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Capacity & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+First moves, $d=0$ & 9.97 & 13.76 & 19.15 & 27.07 & 38.44 & 54.00\\
+Oldest pending, $d=10$ & 9.22 & 11.58 & 14.63 & 18.58 & 23.72 & 30.53\\
+Newest pending, $d=10$ & 11.14 & 15.95 & 22.18 & 30.08 & 39.80 & 51.35\\
+\bottomrule
+\end{tabular}
+\end{center}
+This diagnostic compares specific rules. Neither the block clock of Theorem 4 nor the physical clocks in Table 1 are used here.

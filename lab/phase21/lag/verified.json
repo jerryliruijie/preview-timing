@@ -1,0 +1,906 @@
+{
+  "bellman": {
+    "max_n": 7,
+    "instances": 1500,
+    "states": 638327,
+    "reward_values": 15852
+  },
+  "paths": {
+    "max_n": 10,
+    "inventory_trajectories": 229374,
+    "histograms": 4862
+  },
+  "boundaries": {
+    "max_n": 24,
+    "delay_tail_comparisons": 698490,
+    "boundary_triples": 809640
+  },
+  "examples": [
+    {
+      "n": 3,
+      "m": 1,
+      "k": 1,
+      "b": 1,
+      "q": 2,
+      "curves": [
+        {
+          "d": 0,
+          "counts": [
+            0,
+            3
+          ],
+          "success": "1",
+          "decimal": 1.0,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 1,
+          "counts": [
+            0,
+            3
+          ],
+          "success": "1",
+          "decimal": 1.0,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 2,
+          "counts": [
+            1,
+            2
+          ],
+          "success": "5/6",
+          "decimal": 0.8333333333333334,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 3,
+          "counts": [
+            2,
+            1
+          ],
+          "success": "2/3",
+          "decimal": 0.6666666666666666,
+          "at_ceiling": false,
+          "above_fully_late": false,
+          "drops_next": false
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "m": 1,
+      "k": 1,
+      "b": 1,
+      "q": 2,
+      "curves": [
+        {
+          "d": 0,
+          "counts": [
+            0,
+            6
+          ],
+          "success": "1",
+          "decimal": 1.0,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 1,
+          "counts": [
+            0,
+            6
+          ],
+          "success": "1",
+          "decimal": 1.0,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 2,
+          "counts": [
+            3,
+            3
+          ],
+          "success": "3/4",
+          "decimal": 0.75,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 3,
+          "counts": [
+            4,
+            2
+          ],
+          "success": "2/3",
+          "decimal": 0.6666666666666666,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 4,
+          "counts": [
+            4,
+            2
+          ],
+          "success": "2/3",
+          "decimal": 0.6666666666666666,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 5,
+          "counts": [
+            4,
+            2
+          ],
+          "success": "2/3",
+          "decimal": 0.6666666666666666,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 6,
+          "counts": [
+            5,
+            1
+          ],
+          "success": "7/12",
+          "decimal": 0.5833333333333334,
+          "at_ceiling": false,
+          "above_fully_late": false,
+          "drops_next": false
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "m": 4,
+      "k": 4,
+      "b": 3,
+      "q": 2,
+      "curves": [
+        {
+          "d": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            210
+          ],
+          "success": "1/2",
+          "decimal": 0.5,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            210
+          ],
+          "success": "1/2",
+          "decimal": 0.5,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 2,
+          "counts": [
+            0,
+            0,
+            0,
+            80,
+            130
+          ],
+          "success": "1/2",
+          "decimal": 0.5,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 3,
+          "counts": [
+            0,
+            0,
+            6,
+            132,
+            72
+          ],
+          "success": "69/140",
+          "decimal": 0.4928571428571429,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 4,
+          "counts": [
+            0,
+            0,
+            36,
+            138,
+            36
+          ],
+          "success": "16/35",
+          "decimal": 0.45714285714285713,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 5,
+          "counts": [
+            0,
+            4,
+            78,
+            112,
+            16
+          ],
+          "success": "2/5",
+          "decimal": 0.4,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 6,
+          "counts": [
+            0,
+            4,
+            78,
+            112,
+            16
+          ],
+          "success": "2/5",
+          "decimal": 0.4,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 7,
+          "counts": [
+            0,
+            16,
+            102,
+            84,
+            8
+          ],
+          "success": "7/20",
+          "decimal": 0.35,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 8,
+          "counts": [
+            1,
+            36,
+            111,
+            58,
+            4
+          ],
+          "success": "1013/3360",
+          "decimal": 0.3014880952380952,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 9,
+          "counts": [
+            5,
+            60,
+            105,
+            38,
+            2
+          ],
+          "success": "173/672",
+          "decimal": 0.25744047619047616,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 10,
+          "counts": [
+            15,
+            80,
+            90,
+            24,
+            1
+          ],
+          "success": "7/32",
+          "decimal": 0.21875,
+          "at_ceiling": false,
+          "above_fully_late": false,
+          "drops_next": false
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "m": 6,
+      "k": 6,
+      "b": 6,
+      "q": 2,
+      "curves": [
+        {
+          "d": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            210
+          ],
+          "success": "1",
+          "decimal": 1.0,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            210
+          ],
+          "success": "1",
+          "decimal": 1.0,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 2,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            62,
+            148
+          ],
+          "success": "179/210",
+          "decimal": 0.8523809523809524,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 3,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            114,
+            95
+          ],
+          "success": "29/40",
+          "decimal": 0.725,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 4,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            15,
+            138,
+            57
+          ],
+          "success": "173/280",
+          "decimal": 0.6178571428571429,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 5,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            45,
+            134,
+            31
+          ],
+          "success": "437/840",
+          "decimal": 0.5202380952380953,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 6,
+          "counts": [
+            0,
+            0,
+            0,
+            4,
+            78,
+            112,
+            16
+          ],
+          "success": "46/105",
+          "decimal": 0.4380952380952381,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 7,
+          "counts": [
+            0,
+            0,
+            0,
+            16,
+            102,
+            84,
+            8
+          ],
+          "success": "31/84",
+          "decimal": 0.36904761904761907,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 8,
+          "counts": [
+            0,
+            0,
+            1,
+            36,
+            111,
+            58,
+            4
+          ],
+          "success": "209/672",
+          "decimal": 0.31101190476190477,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 9,
+          "counts": [
+            0,
+            0,
+            5,
+            60,
+            105,
+            38,
+            2
+          ],
+          "success": "881/3360",
+          "decimal": 0.26220238095238096,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 10,
+          "counts": [
+            0,
+            0,
+            15,
+            80,
+            90,
+            24,
+            1
+          ],
+          "success": "743/3360",
+          "decimal": 0.22113095238095237,
+          "at_ceiling": false,
+          "above_fully_late": false,
+          "drops_next": false
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "m": 8,
+      "k": 6,
+      "b": 5,
+      "q": 4,
+      "curves": [
+        {
+          "d": 0,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            125970
+          ],
+          "success": "1/64",
+          "decimal": 0.015625,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 1,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            125970
+          ],
+          "success": "1/64",
+          "decimal": 0.015625,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 2,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            6540,
+            119430
+          ],
+          "success": "1/64",
+          "decimal": 0.015625,
+          "at_ceiling": true,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 3,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            90,
+            28642,
+            97238
+          ],
+          "success": "16787/1074944",
+          "decimal": 0.015616627470826388,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 4,
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            2674,
+            52168,
+            71128
+          ],
+          "success": "82643/5374720",
+          "decimal": 0.015376242855441771,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 5,
+          "counts": [
+            0,
+            0,
+            0,
+            100,
+            11265,
+            66630,
+            47975
+          ],
+          "success": "921/63232",
+          "decimal": 0.014565409919028341,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 6,
+          "counts": [
+            0,
+            0,
+            1,
+            1232,
+            25107,
+            69066,
+            30564
+          ],
+          "success": "2260987/171991040",
+          "decimal": 0.013145958068513337,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 7,
+          "counts": [
+            0,
+            0,
+            15,
+            3240,
+            35235,
+            65610,
+            21870
+          ],
+          "success": "31669/2646016",
+          "decimal": 0.0119685595249613,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 8,
+          "counts": [
+            0,
+            0,
+            343,
+            10376,
+            49182,
+            53892,
+            12177
+          ],
+          "success": "337145/34398208",
+          "decimal": 0.009801237320269707,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 9,
+          "counts": [
+            0,
+            22,
+            1975,
+            21316,
+            55685,
+            40324,
+            6648
+          ],
+          "success": "531255/68796416",
+          "decimal": 0.007722131920360502,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 10,
+          "counts": [
+            1,
+            264,
+            6090,
+            33040,
+            54735,
+            28272,
+            3568
+          ],
+          "success": "16276459/2751856640",
+          "decimal": 0.005914719089436287,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 11,
+          "counts": [
+            1,
+            264,
+            6090,
+            33040,
+            54735,
+            28272,
+            3568
+          ],
+          "success": "16276459/2751856640",
+          "decimal": 0.005914719089436287,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 12,
+          "counts": [
+            1,
+            264,
+            6090,
+            33040,
+            54735,
+            28272,
+            3568
+          ],
+          "success": "16276459/2751856640",
+          "decimal": 0.005914719089436287,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 13,
+          "counts": [
+            1,
+            264,
+            6090,
+            33040,
+            54735,
+            28272,
+            3568
+          ],
+          "success": "16276459/2751856640",
+          "decimal": 0.005914719089436287,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": false
+        },
+        {
+          "d": 14,
+          "counts": [
+            1,
+            264,
+            6090,
+            33040,
+            54735,
+            28272,
+            3568
+          ],
+          "success": "16276459/2751856640",
+          "decimal": 0.005914719089436287,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 15,
+          "counts": [
+            9,
+            816,
+            11130,
+            41520,
+            50615,
+            19928,
+            1952
+          ],
+          "success": "749043/161873920",
+          "decimal": 0.004627323536737728,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 16,
+          "counts": [
+            45,
+            2040,
+            17934,
+            47676,
+            43751,
+            13460,
+            1064
+          ],
+          "success": "1961283/550371328",
+          "decimal": 0.0035635631803842805,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 17,
+          "counts": [
+            165,
+            4356,
+            25938,
+            50446,
+            35673,
+            8814,
+            578
+          ],
+          "success": "7470279/2751856640",
+          "decimal": 0.0027146323291027253,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 18,
+          "counts": [
+            495,
+            8184,
+            34023,
+            49588,
+            27731,
+            5636,
+            313
+          ],
+          "success": "5647381/2751856640",
+          "decimal": 0.002052207559765904,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 19,
+          "counts": [
+            1287,
+            13728,
+            40755,
+            45760,
+            20735,
+            3536,
+            169
+          ],
+          "success": "326641/211681280",
+          "decimal": 0.0015430792935492454,
+          "at_ceiling": false,
+          "above_fully_late": true,
+          "drops_next": true
+        },
+        {
+          "d": 20,
+          "counts": [
+            3003,
+            20592,
+            45045,
+            40040,
+            15015,
+            2184,
+            91
+          ],
+          "success": "244669/211681280",
+          "decimal": 0.0011558367371928213,
+          "at_ceiling": false,
+          "above_fully_late": false,
+          "drops_next": false
+        }
+      ]
+    }
+  ]
+}
