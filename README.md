@@ -6,6 +6,8 @@ An agent can receive every preview before answering and still lose the frame it 
 
 **Status** — AI-assisted working draft. The repository includes the paper, figures, proofs, experiment code, exact values and per-seed replay records. The completed experiments use a controlled RGB interface in Mortar Mayhem Grid. No learned VLA, robot or wall-clock inference benchmark is reported.
 
+**Supplementary pilot in development** — [Robot preview timing](experiments/robot_preview/) includes a scheduler, offline video checks, a policy adapter contract and paired analysis. The pilot is separate from the paper results.
+
 ## Start with the data
 
 The two checks below use the Python standard library. Run from the root with Python 3.12. They recover paired contrasts on 512 seeds and recompute the five-frame evidence experiment.

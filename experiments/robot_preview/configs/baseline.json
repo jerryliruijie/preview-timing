@@ -1,0 +1,13 @@
+{
+  "experiment_id": "robot_preview_baseline_v1",
+  "task": "VideoUnmask",
+  "conditions": [
+    "A"
+  ],
+  "history_budget": 8,
+  "preview_method": "visibility",
+  "threshold": 0.01,
+  "preview_size": 64,
+  "model_seed": 7,
+  "selection_seed": 17
+}

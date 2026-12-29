@@ -1,0 +1,9 @@
+# Keep local rollouts and model exports out of source control.
+results/
+runs/
+*.npz
+*.npy
+*.jsonl
+*.mp4
+*.hdf5
+*.h5

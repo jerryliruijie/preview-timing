@@ -1,0 +1,24 @@
+{
+  "experiment_id": "robot_preview_full_v1",
+  "task": "VideoUnmask",
+  "conditions": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L"
+  ],
+  "history_budget": 8,
+  "preview_method": "visibility",
+  "threshold": 0.01,
+  "preview_size": 64,
+  "model_seed": 7,
+  "selection_seed": 17
+}

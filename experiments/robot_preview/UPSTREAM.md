@@ -1,0 +1,30 @@
+# 冻结 MME-VLA 的预览可见性
+
+按[官方评测示例](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/README.md#L64-L80)核对策略 [`ac846a9`](https://github.com/RoboMME/robomme_policy_learning/tree/ac846a9a4aec841e483b1dc5d620dfe426bde853/third_party) 及其固定的基准子模块 [`856bc3a`](https://github.com/RoboMME/robomme_benchmark/tree/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme)。以下为静态源码核对，未加载权重或运行仿真。
+
+## 从 reset 到第一次动作
+
+1. [DemonstrationWrapper.reset](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/env_record_wrapper/DemonstrationWrapper.py#L146-L223) 先在环境中执行示范，追加一个初始化步，再按条件过滤 `NO RECORD`。令返回的正视帧数为 `T`，[评测器](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/examples/robomme/eval.py#L154-L216) 取 `E = T - 1`。预览是 `[0, E)`，第 `E` 帧是执行起点。延迟策略看到预览时，保持环境内的示范和初始化不变。
+2. [EnvRunner](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/examples/robomme/env_runner.py#L55-L95) 返回正视图、腕视图、状态和任务指令。[pack_buffer](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/examples/robomme/utils.py#L42-L50) 向历史发送正视 `images[T,1,H,W,3]`（uint8）、`state[T,8]`（float32，七个关节加一个夹爪量）和 `exec_start_idx`。当前正视图、腕视图、状态和 `prompt` 另走 `infer`。当前正视帧也会进入历史。
+3. [动作队列](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/examples/robomme/eval.py#L78-L133) 为空时才重新规划，默认每 16 个动作一次。客户端只追加新观测并清空本地批次。[服务端策略](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/policies/policy.py#L103-L159) 累积历史，每次推理重新采样。帧采样分支没有用 `exec_start_idx` 过滤预览。只干预首批选帧，后续仍可能重新选到预览。
+
+## 预算和接入点
+
+- [perceptual-framesamp-modul.yaml](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/models/config/robomme/perceptual-framesamp-modul.yaml#L1-L22) 给出 512 个历史 token，单视角、每帧 16 个，最多 **32 帧**。[加载器](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/policies/policy_config.py#L31-L48) 读取权重目录上一级的 `history_config.txt`，运行前应核对实际配置。
+- 在 `MME_VLA_Policy._prepare_history` 调用的 [MemoryBuffer.get_frame_sampling_indices](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/shared/mem_buffer.py#L299-L335) 处控制每次可读的索引。设最后入库帧为 `s`，[默认采样](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/shared/data_utils.py#L8-L68) 在 `s < 32` 时取 `0…s`，否则取 `np.linspace(0, s, 32, dtype=np.int32)`，含首尾。短序列右补零并设掩码。记录每次实际索引、预览命中数、有效 token 数和首次可见的动作步。限制选帧只控制模型读到的内容，原始帧仍会在入库时编码。
+- [缓存](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/shared/mem_buffer.py#L92-L139) 按入库步号保留图像、位置与状态，[调制注意力](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/models/integration/history_gemma.py#L81-L100) 还按选中 token 的槽位施加 RoPE。直接删帧或延后追加会改变时间编码和采样间距。比较时区分原始帧号、缓存索引和所占槽位，报告有效预算差异。
+
+## 防止泄漏和跨轮残留
+
+- 保留合法当前观测和同一指令。禁用 [oracle 和外部子目标预测器](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/examples/robomme/subgoal_predictor.py#L245-L258)，不转发整包 `info`、示范腕视图或标注视频。历史状态随包传输，但该配置下[编码器](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/models/representation/mem_encoder.py#L91-L104)跳过状态融合。仍应核对当前双视角是否直接暴露目标。
+- 无预览时至少保留当前帧。[空索引](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/shared/mem_buffer.py#L351-L359) 会导致空列表堆叠错误。仅将全部 mask 置假也有风险，调制注意力把所有 logits 设成同一有限值，softmax 会均分权重。
+- 每个条件和 episode 都重新建立环境与动作队列，执行策略 `reset()` 并确认完成。它重建缓存、重置步号和随机数，绑定在旧缓存实例上的选帧逻辑需重装。[同一 WebSocket 服务](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/src/mme_vla_suite/serving/websocket_policy_server.py#L22-L73) 共用策略实例，避免交错运行多个条件。
+
+## 两个候选任务
+
+| 任务 | 源码确认的线索 | 验证重点 |
+| --- | --- | --- |
+| [VideoUnmask](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/robomme_env/VideoUnmask.py#L238-L281) | [指令](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/robomme_env/utils/task_goal.py#L98-L105)指定颜色。[环境](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/robomme_env/VideoUnmask.py#L387-L405)在 0–64 步窗口内操作容器，[中点](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/robomme_env/utils/statechange.py#L915-L955)移回原处。 | 适合先检查颜色和位置的关联。逐回合核对入选帧是否看得到方块，不能把整个预览都算作有效线索。 |
+| [VideoRepick](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/robomme_env/VideoRepick.py#L322-L419) | 示范抓放目标，随后要重复抓放同一方块并按按钮。[难度配置](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/robomme_env/VideoRepick.py#L67-L82)中 easy、medium 有交换，hard 无交换。 | 分难度检查首次抓取和最终成功，区分目标识别、交换追踪与后续操作失败。 |
+
+[默认运行器](https://github.com/RoboMME/robomme_policy_learning/blob/ac846a9a4aec841e483b1dc5d620dfe426bde853/examples/robomme/env_runner.py#L26-L38)固定使用 test。开发试验可通过 [BenchmarkEnvBuilder](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/env_record_wrapper/episode_config_resolver.py#L94-L122) 显式指定 val 和 joint_angle。固定版本的 [VideoUnmask](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/env_metadata/val/record_dataset_VideoUnmask_metadata.json) 与 [VideoRepick](https://github.com/RoboMME/robomme_benchmark/blob/856bc3a189d4172f3f47dbee4424d585f8d78db3/src/robomme/env_metadata/val/record_dataset_VideoRepick_metadata.json) 验证集各含 50 条元数据，编号 0–49，easy、medium、hard 各 26、12、12 条。实际可运行数、初始观测可重复性、冻结策略成功率及延迟效应均待实测。
